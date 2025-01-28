@@ -5,14 +5,14 @@
   "tsConfigPath": "./tsconfig.json",
   "tailwind": {
     "config": "tailwind.config.js",
-    "css": "src/assets/index.css",
+    "css": "src/styles/index.css",
     "baseColor": "slate",
     "cssVariables": false,
     "prefix": ""
   },
   "framework": "vite",
   "aliases": {
-    "components": "@/components",
-    "utils": "@/lib/utils"
+    "components": "@/core/shared",
+    "utils": "@/core/shared/utils"
   }
 }

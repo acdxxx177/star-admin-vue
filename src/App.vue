@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button } from '@/components/ui/button'
+import { Button } from '@/core/shared/ui/button'
 </script>
 
 <template>
@@ -9,5 +9,3 @@ import { Button } from '@/components/ui/button'
     <div class="bg-primary text-primary-foreground">Hello</div>
   </div>
 </template>
-
-<style scoped></style>
