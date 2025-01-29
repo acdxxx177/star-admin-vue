@@ -13,6 +13,6 @@
   "framework": "vite",
   "aliases": {
     "components": "@/core/shared",
-    "utils": "@/core/shared/utils"
+    "utils": "@/core/shared/lib/utils"
   }
 }

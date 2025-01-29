@@ -1,5 +1,24 @@
 import { createApp } from 'vue'
-import './assets/index.css'
-import MyApp from './App.vue'
+import { createPinia } from 'pinia'
+import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
+import App from './App.vue'
+import router from './router'
+import './styles/index.css'
+import { authService } from './app/auth/store/auth'
+import { initApiServices } from './core/shared/lib/http'
 
-createApp(MyApp).mount('#app')
+const app = createApp(App)
+
+// 配置Pinia状态管理
+const pinia = createPinia()
+// 使用pinia持久化
+pinia.use(piniaPluginPersistedstate)
+app.use(pinia)
+
+// 配置路由
+app.use(router)
+
+// 初始化API服务
+initApiServices(authService())
+
+app.mount('#app')
