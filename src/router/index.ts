@@ -3,9 +3,6 @@ import type { RouteRecordRaw } from 'vue-router'
 import { useAuthStore } from '@/app/auth/store/auth'
 import { eventHub, Events } from '@/core/shared/events'
 
-// 未登录被拦截的路由
-let savePath = ''
-
 // 导入路由模块
 import authRoutes from '@/app/auth/routes'
 
@@ -49,12 +46,14 @@ router.beforeEach((to, from, next) => {
   }
 })
 
+// 监听用户登出事件
 eventHub.on(Events.AUTH_LOGOUT, () => {
   router.push('/auth/login')
 })
 
+// 监听用户登录成功事件
 eventHub.on(Events.AUTH_LOGIN_SUCCESS, () => {
-  router.push(savePath && '/dashboard')
+  router.push('/dashboard')
 })
 
 export default router

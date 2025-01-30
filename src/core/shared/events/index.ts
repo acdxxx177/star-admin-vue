@@ -1,4 +1,5 @@
 import type { EventName, EventPayload } from './events'
+import type { LoginResponse } from '@/app/auth/domain/types'
 
 type EventCallback<T = any> = (...args: T[]) => void
 
@@ -84,4 +85,32 @@ export const enum Events {
   GLOBAL_LOADING_START = 'global:loading:start',
   GLOBAL_LOADING_END = 'global:loading:end',
   GLOBAL_ERROR = 'global:error',
+}
+
+// 定义事件载荷类型
+export interface HttpRequestEvent {
+  url: string
+  method: string
+  timestamp: number
+}
+
+export interface HttpErrorEvent {
+  url: string
+  method: string
+  error: unknown
+  timestamp: number
+}
+
+export interface AuthEvent {
+  timestamp: number
+  userId?: string
+  token?: string
+  user?: LoginResponse['user']
+}
+
+export interface GlobalErrorEvent {
+  code: string | number
+  message: string
+  details?: unknown
+  timestamp: number
 }

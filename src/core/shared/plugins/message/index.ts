@@ -1,0 +1,37 @@
+import type { App } from 'vue'
+import { Events, type AuthEvent } from '@/core/shared/events'
+import { initToastService, destroyToastService, type Callbacks } from '../global-events'
+import { createMessageHandler } from './creatMessageFactroy'
+// 销毁监听收集
+export const cleanupCallbacks: (() => void)[] = []
+
+// 注册消息全局插件
+export const GlobalToastEventsPlugin = {
+  install(app: App) {
+    // 回调列表
+    const Callbacks: Callbacks[] = [
+      // 登录成功回调
+      createMessageHandler({
+        event: Events.AUTH_LOGIN_SUCCESS,
+        title: '登录成功!!!',
+        getDescription: ({ user }: AuthEvent) => `欢迎${user?.name}`,
+      }),
+      // 退出登录回调
+      createMessageHandler({
+        event: Events.AUTH_LOGOUT,
+        title: '退出登录',
+        getDescription: () => '你已退出登录!!',
+      }),
+    ]
+    // 初始化独立实例
+    initToastService(Callbacks)
+
+    // 应用卸载时清理
+    const originalUnmount = app.unmount
+    app.unmount = () => {
+      cleanupCallbacks.forEach((clean) => clean())
+      destroyToastService()
+      originalUnmount()
+    }
+  },
+}

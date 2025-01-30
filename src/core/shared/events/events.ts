@@ -1,4 +1,4 @@
-import type { LoginResponse } from '@/app/auth/domain/types'
+import type { HttpRequestEvent, HttpErrorEvent, AuthEvent, GlobalErrorEvent } from './'
 /**
  * 事件定义(事件名称: 事件参数类型)
  */
@@ -25,31 +25,3 @@ export type EventName = keyof AppEvents
 
 // 事件 payload 类型
 export type EventPayload<T extends EventName> = AppEvents[T]
-
-// 定义事件载荷类型
-export interface HttpRequestEvent {
-  url: string
-  method: string
-  timestamp: number
-}
-
-export interface HttpErrorEvent {
-  url: string
-  method: string
-  error: unknown
-  timestamp: number
-}
-
-export interface AuthEvent {
-  timestamp: number
-  userId?: string
-  token?: string
-  user?: LoginResponse['user']
-}
-
-export interface GlobalErrorEvent {
-  code: string | number
-  message: string
-  details?: unknown
-  timestamp: number
-}
