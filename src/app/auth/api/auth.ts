@@ -5,6 +5,8 @@ import type {
   RefreshTokenResponse,
   RegisterCredentials,
   RegisterResponse,
+  ActivateCredentials,
+  ActivateResponse,
 } from '@/app/auth/domain/types'
 
 // API前缀
@@ -54,5 +56,23 @@ export const refreshToken = async (refreshToken: string): Promise<RefreshTokenRe
     throw new Error(response.message || '刷新Token请求失败')
   }
   // 返回新token
+  return response.data
+}
+
+/**
+ * 激活账号
+ * @param credentials 激活信息
+ * @returns 激活响应
+ */
+export const activate = async (credentials: ActivateCredentials): Promise<ActivateResponse> => {
+  // 发送激活请求
+  const response = await getApi().get<ActivateResponse>(
+    `${apiPrefix}/activate?userid=${credentials.userId}&code=${credentials.code}`,
+  )
+
+  if (!response.data || !response.success) {
+    throw new Error(response.message || '激活请求失败')
+  }
+
   return response.data
 }

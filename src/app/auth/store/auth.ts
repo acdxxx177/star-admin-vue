@@ -1,10 +1,16 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-import type { AuthState, LoginCredentials, RegisterCredentials } from '../domain/types'
+import type {
+  AuthState,
+  LoginCredentials,
+  RegisterCredentials,
+  ActivateCredentials,
+} from '../domain/types'
 import {
   login as loginApi,
   register as registerApi,
   refreshToken as refreshTokenApi,
+  activate as activateApi,
 } from '../api/auth'
 import { PiniaAuthService } from '../service/authService'
 import { eventHub, Events } from '@/core/shared/events'
@@ -62,10 +68,32 @@ export const useAuthStore = defineStore('auth', () => {
       // 调用注册接口
       const response = await registerApi(credentials)
       // 触发注册成功事件
-      eventHub.emit(Events.AUTH_REGISTER_SUCCESS)
+      eventHub.emit(Events.AUTH_REGISTER_SUCCESS, {
+        user: response.user,
+        userId: response.user.id,
+        timestamp: Date.now(),
+      })
       return response
     } catch (error) {
       throw error instanceof Error ? error : new Error('注册失败')
+    }
+  }
+
+  const activate = async (credentials: ActivateCredentials) => {
+    try {
+      // 调用激活接口
+      const response = await activateApi(credentials)
+
+      // 触发激活成功事件
+      eventHub.emit(Events.AUTH_ACTIVATE_SUCCESS, {
+        userId: response.user.id,
+        user: response.user,
+        timestamp: Date.now(),
+      })
+
+      return response
+    } catch (error) {
+      throw error instanceof Error ? error : new Error('激活失败')
     }
   }
 
@@ -74,6 +102,7 @@ export const useAuthStore = defineStore('auth', () => {
     getters,
     login,
     register,
+    activate,
     refreshToken,
     logout,
     persist: true,

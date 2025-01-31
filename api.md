@@ -76,9 +76,16 @@
       "code": 0,
       "message": "注册成功",
       "data": {
-        "id": "用户ID",
-        "email": "用户邮箱",
-        "phone": "用户电话"
+        "user": {
+          "id": "用户ID",
+          "name": "用户名",
+          "avatar": "用户头像",
+          "email": "用户邮箱",
+          "phone": "用户电话",
+          "roles": ["角色1", "角色2"],
+          "permissions": ["权限1", "权限2"],
+          "department": "部门名称"
+        }
       }
     }
     ```
@@ -117,9 +124,16 @@
       "code": 0,
       "message": "激活成功",
       "data": {
-        "id": "用户ID",
-        "email": "用户邮箱",
-        "phone": "用户电话"
+        "user": {
+          "id": "用户ID",
+          "name": "用户名",
+          "avatar": "用户头像",
+          "email": "用户邮箱",
+          "phone": "用户电话",
+          "roles": ["角色1", "角色2"],
+          "permissions": ["权限1", "权限2"],
+          "department": "部门名称"
+        }
       }
     }
     ```

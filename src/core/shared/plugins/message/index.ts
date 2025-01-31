@@ -28,6 +28,12 @@ export const GlobalToastEventsPlugin = {
         title: '注册成功',
         getDescription: () => '欢迎加入我们!!',
       }),
+      // 激活成功回调
+      createMessageHandler({
+        event: Events.AUTH_ACTIVATE_SUCCESS,
+        title: '激活成功',
+        getDescription: () => '账号已激活!!',
+      }),
     ]
     // 初始化独立实例
     initToastService(Callbacks)

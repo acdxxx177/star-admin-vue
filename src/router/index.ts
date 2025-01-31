@@ -20,6 +20,7 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../app/dashboard/pages/DashboardPage.vue'),
     meta: {
       requiresAuth: true,
+      layout: 'main',
     },
   },
 ]
@@ -57,7 +58,12 @@ eventHub.on(Events.AUTH_LOGIN_SUCCESS, () => {
 })
 
 // 监听用户注册成功事件
-eventHub.on(Events.AUTH_REGISTER_SUCCESS, () => {
+eventHub.on(Events.AUTH_REGISTER_SUCCESS, ({ userId }) => {
+  router.push('/auth/activate/' + userId)
+})
+
+// 监听用户激活成功事件
+eventHub.on(Events.AUTH_ACTIVATE_SUCCESS, () => {
   router.push('/auth/login')
 })
 

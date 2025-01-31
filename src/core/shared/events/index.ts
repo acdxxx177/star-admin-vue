@@ -78,6 +78,7 @@ export const enum Events {
   // 认证相关事件
   AUTH_LOGIN_SUCCESS = 'auth:login:success',
   AUTH_REGISTER_SUCCESS = 'auth:register:success',
+  AUTH_ACTIVATE_SUCCESS = 'auth:activate:success',
   AUTH_LOGOUT = 'auth:logout',
   AUTH_TOKEN_EXPIRED = 'auth:token:expired',
   AUTH_UNAUTHORIZED = 'auth:unauthorized',

@@ -1,6 +1,7 @@
 import type { RouteRecordRaw } from 'vue-router'
 import LoginPage from './pages/LoginPage.vue'
 import RegisterPage from './pages/RegisterPage.vue'
+import ActivatePage from './pages/ActivatePage.vue'
 
 const routes: RouteRecordRaw[] = [
   {
@@ -8,7 +9,6 @@ const routes: RouteRecordRaw[] = [
     component: LoginPage,
     meta: {
       requiresAuth: false,
-      layout: 'blank',
     },
   },
   {
@@ -16,8 +16,15 @@ const routes: RouteRecordRaw[] = [
     component: RegisterPage,
     meta: {
       requiresAuth: false,
-      layout: 'blank',
     },
+  },
+  {
+    path: 'activate/:id',
+    component: ActivatePage,
+    meta: {
+      requiresAuth: false,
+    },
+    props: true,
   },
 ]
 
