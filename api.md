@@ -254,4 +254,104 @@
     }
     ```
 
-以上是用户相关的API文档，涵盖了登录、注册、激活、获取用户列表、获取用户详情和更新用户信息的请求和响应格式。
+## 7. 获取审计日志
+
+### 请求
+
+- **请求路径**: `/api/audit-log`
+- **请求方法**: `GET`
+- **请求参数**:
+  - `page` (number, 可选): 当前页码，默认为1。
+  - `pageSize` (number, 可选): 每页显示的日志数量，默认为10。
+  - `startDate` (string, 可选): 日志开始日期，格式为YYYY-MM-DD。
+  - `endDate` (string, 可选): 日志结束日期，格式为YYYY-MM-DD。
+  - `status` (string, 可选): 日志状态。
+  - `action` (string, 可选): 日志操作类型。
+  - `userId` (string, 可选): 用户ID。
+
+### 返回
+
+- **成功响应**:
+
+  - **状态码**: 200
+  - **返回参数**:
+    ```json
+    {
+      "success": true,
+      "code": 0,
+      "message": "获取审计日志成功",
+      "data": {
+        "total": "日志总数",
+        "page": "当前页码",
+        "pageSize": "每页显示的日志数量",
+        "data": [
+          {
+            "id": "日志ID",
+            "action": "操作类型",
+            "status": "日志状态",
+            "createdAt": "创建时间"
+          }
+        ]
+      }
+    }
+    ```
+
+- **失败响应**:
+  - **状态码**: 400
+  - **返回参数**:
+    ```json
+    {
+      "success": false,
+      "code": 400,
+      "message": "请求参数错误",
+      "data": {}
+    }
+    ```
+
+### 示例
+
+#### 请求示例
+
+```http
+GET /api/audit-log?page=1&pageSize=10&startDate=2023-01-01&endDate=2023-01-31&status=success&action=login&userId=123
+```
+
+#### 成功响应示例
+
+```json
+{
+  "success": true,
+  "code": 0,
+  "message": "获取审计日志成功",
+  "data": {
+    "total": 100,
+    "page": 1,
+    "pageSize": 10,
+    "data": [
+      {
+        "id": "1",
+        "action": "login",
+        "status": "success",
+        "createdAt": "2023-01-01T12:00:00Z"
+      },
+      {
+        "id": "2",
+        "action": "logout",
+        "status": "success",
+        "createdAt": "2023-01-01T12:05:00Z"
+      }
+    ]
+  }
+}
+```
+
+#### 失败响应示例
+
+```json
+{
+  "success": false,
+  "code": 400,
+  "message": "请求参数错误",
+  "data": {}
+}
+```

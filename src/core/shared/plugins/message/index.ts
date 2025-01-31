@@ -22,6 +22,12 @@ export const GlobalToastEventsPlugin = {
         title: '退出登录',
         getDescription: () => '你已退出登录!!',
       }),
+      // 注册成功回调
+      createMessageHandler({
+        event: Events.AUTH_REGISTER_SUCCESS,
+        title: '注册成功',
+        getDescription: () => '欢迎加入我们!!',
+      }),
     ]
     // 初始化独立实例
     initToastService(Callbacks)

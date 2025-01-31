@@ -9,6 +9,7 @@ export interface AppEvents {
 
   // 认证相关事件
   'auth:login:success': AuthEvent
+  'auth:register:success': undefined
   'auth:logout': AuthEvent
   'auth:token:expired': AuthEvent
   'auth:unauthorized': AuthEvent

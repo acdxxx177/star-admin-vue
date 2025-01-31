@@ -30,7 +30,7 @@ const router = createRouter({
 })
 
 // 导航守卫
-router.beforeEach((to, from, next) => {
+router.beforeEach((to, _from, next) => {
   const authStore = useAuthStore()
   const requiresAuth = to.matched.some((record) => record.meta.requiresAuth)
 
@@ -54,6 +54,11 @@ eventHub.on(Events.AUTH_LOGOUT, () => {
 // 监听用户登录成功事件
 eventHub.on(Events.AUTH_LOGIN_SUCCESS, () => {
   router.push('/dashboard')
+})
+
+// 监听用户注册成功事件
+eventHub.on(Events.AUTH_REGISTER_SUCCESS, () => {
+  router.push('/auth/login')
 })
 
 export default router

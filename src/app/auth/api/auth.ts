@@ -1,6 +1,11 @@
 import { getApi } from '@/core/shared/lib/http'
-import { eventHub, Events } from '@/core/shared/events'
-import type { LoginCredentials, LoginResponse, RefreshTokenResponse } from '@/app/auth/domain/types'
+import type {
+  LoginCredentials,
+  LoginResponse,
+  RefreshTokenResponse,
+  RegisterCredentials,
+  RegisterResponse,
+} from '@/app/auth/domain/types'
 
 // API前缀
 const apiPrefix = '/auth'
@@ -13,15 +18,26 @@ const apiPrefix = '/auth'
 export const login = async (credentials: LoginCredentials): Promise<LoginResponse> => {
   // 发送登录请求
   const response = await getApi().post<LoginResponse>(apiPrefix + '/login', credentials)
-  // 发送登录成功事件
-  eventHub.emit(Events.AUTH_LOGIN_SUCCESS, {
-    userId: response.data!.user.id,
-    user: response.data!.user,
-    token: response.data!.token,
-    timestamp: Date.now(),
-  })
+  if (!response.success || !response.success) {
+    throw new Error(response.message || '登录请求失败')
+  }
   // 返回响应数据
   return response.data!
+}
+
+/**
+ * 用户注册
+ * @param credentials 注册信息
+ * @returns 注册响应
+ */
+export const register = async (credentials: RegisterCredentials): Promise<RegisterResponse> => {
+  // 发送注册请求
+  const response = await getApi().post<RegisterResponse>(apiPrefix + '/register', credentials)
+
+  if (!response.data || !response.success) {
+    throw new Error(response.message || '注册请求失败')
+  }
+  return response.data
 }
 
 /**
@@ -34,6 +50,9 @@ export const refreshToken = async (refreshToken: string): Promise<RefreshTokenRe
   const response = await getApi().post<RefreshTokenResponse>(apiPrefix + '/refreshToken', {
     refreshToken,
   })
+  if (!response.data || !response.success) {
+    throw new Error(response.message || '刷新Token请求失败')
+  }
   // 返回新token
-  return response.data!
+  return response.data
 }

@@ -3,6 +3,26 @@ export interface LoginCredentials {
   password: string
 }
 
+export interface RegisterCredentials {
+  username: string
+  password: string
+  email: string
+  phone: string
+  name: string
+  avatar?: string
+}
+
+export interface RegisterResponse {
+  success: boolean
+  code: number
+  message: string
+  data: {
+    id: string
+    email: string
+    phone: string
+  }
+}
+
 export interface LoginResponse {
   token: string
   refreshToken: string
