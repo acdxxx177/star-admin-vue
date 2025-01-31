@@ -7,7 +7,7 @@
       请输入您的激活码
     </template>
     <div class="space-y-10 flex flex-col items-center">
-      <PinInput id="activate-code" type="number" placeholder="○" v-model="pinValues" @complete="handleSubmit">
+      <PinInput id="activate-code" type="number" placeholder="○" otp v-model="pinValues" @complete="handleSubmit">
         <PinInputGroup>
           <PinInputInput v-for="(id, index) in 5" :key="id" :index="index" />
         </PinInputGroup>
