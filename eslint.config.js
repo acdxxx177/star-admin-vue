@@ -55,6 +55,7 @@ export default [
       'no-unused-vars': 'off', // 关闭未使用变量警告
       '@typescript-eslint/no-unused-vars': 'off', // 关闭未使用变量警告
       'vue/multi-word-component-names': 'off', //Vue 组件的名称应该是多词的，以提高可读性和维护性
+      'prettier/prettier': 'error', // 使用 prettier 格式化代码
     },
   },
 
