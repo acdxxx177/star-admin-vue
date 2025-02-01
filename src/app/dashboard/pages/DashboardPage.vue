@@ -15,7 +15,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Button } from '@/core/shared/ui/button'
+import { Button } from '@/core/shared/components/ui/button'
 import { useAuthStore } from '@/app/auth/store/auth'
 
 const authStore = useAuthStore()

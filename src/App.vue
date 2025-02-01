@@ -2,13 +2,13 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
-import BlankLayout from '@/layouts/BlankLayout.vue'
+import MainLayout from '@/layouts/MainLayout.vue'
 
 const route = useRoute()
 
 const currentLayout = computed(() => {
   const layout = route.meta.layout
-  if (layout === 'blank') return BlankLayout
+  if (layout === 'main') return MainLayout
   return DefaultLayout
 })
 </script>

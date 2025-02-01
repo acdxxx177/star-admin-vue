@@ -1,6 +1,6 @@
 // src/core/services/toast-service.ts
 import { createApp, h, type App } from 'vue'
-import { Toaster, useToast } from '@/core/shared/ui/toast'
+import { Toaster, useToast } from '@/core/shared/components/ui/toast'
 
 export type ToastType = ReturnType<typeof useToast>['toast']
 export type Callbacks = (toast: ToastType) => void

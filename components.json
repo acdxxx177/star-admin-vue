@@ -12,7 +12,7 @@
   },
   "framework": "vite",
   "aliases": {
-    "components": "@/core/shared",
+    "components": "@/core/shared/components",
     "utils": "@/core/shared/lib/utils"
   }
 }

@@ -26,7 +26,7 @@ import {
   PinInput,
   PinInputGroup,
   PinInputInput,
-} from '@/core/shared/ui/pin-input'
+} from '@/core/shared/components/ui/pin-input'
 import { useAuthStore } from '../store/auth'
 import type { ActivateCredentials } from '../domain/types'
 

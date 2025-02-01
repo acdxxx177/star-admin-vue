@@ -36,9 +36,9 @@
 import { ref } from 'vue'
 import { useForm } from 'vee-validate'
 import { toTypedSchema } from '@vee-validate/zod';
-import { Button } from '@/core/shared/ui/button'
-import { Input } from '@/core/shared/ui/input'
-import { Label } from '@/core/shared/ui/label'
+import { Button } from '@/core/shared/components/ui/button'
+import { Input } from '@/core/shared/components/ui/input'
+import { Label } from '@/core/shared/components/ui/label'
 import { loginSchema } from '../domain/validation'
 import { useAuthStore } from '../store/auth'
 import type { LoginFormData } from '../domain/validation'
