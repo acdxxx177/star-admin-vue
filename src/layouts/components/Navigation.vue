@@ -141,7 +141,7 @@ const navigateTo = (path: string) => {
   </Sheet>
 
   <!-- 桌面端导航 -->
-  <nav v-else class="hidden md:flex flex-col h-full border-r transition-all duration-300"
+  <nav v-else class="hidden md:flex flex-col h-full border-r transition-all duration-300 bg-background"
     :class="[layoutStore.isSidebarCollapsed ? 'w-16' : 'w-64']">
     <div class="p-4 flex items-center" :class="{ 'justify-center': layoutStore.isSidebarCollapsed }">
       <span v-if="!layoutStore.isSidebarCollapsed" class="text-xl font-semibold">
