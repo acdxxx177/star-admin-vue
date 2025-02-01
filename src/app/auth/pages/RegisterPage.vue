@@ -9,7 +9,7 @@
     <RegisterForm />
     <p class="px-8 text-center text-sm text-muted-foreground">
       已有账号？
-      <router-link to="/auth/login" class="underline underline-offset-4 hover:text-primary">
+      <router-link to="/login" class="underline underline-offset-4 hover:text-primary">
         立即登录
       </router-link>
     </p>

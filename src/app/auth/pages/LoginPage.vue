@@ -9,7 +9,7 @@
     <LoginForm />
     <p class="px-8 py-4 text-center text-sm text-muted-foreground">
       没有账号？
-      <router-link to="/auth/register" class="underline underline-offset-4 hover:text-primary">
+      <router-link to="/register" class="underline underline-offset-4 hover:text-primary">
         前往注册
       </router-link>
     </p>
