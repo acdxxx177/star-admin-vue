@@ -29,13 +29,13 @@ import {
 } from 'lucide-vue-next'
 import { ref, computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
-import { useToast } from '@/core/shared/components/ui/toast/use-toast'
-import { useLayoutStore } from '@/store/layout'
+import { useLayoutStore } from '../store/layout'
+import { useAuthStore } from '@/app/auth/store/auth'
 
 const router = useRouter()
 const route = useRoute()
-const { toast } = useToast()
 const layoutStore = useLayoutStore()
+const { logout, state } = useAuthStore()
 const isDark = ref(false)
 
 // 切换主题
@@ -46,18 +46,14 @@ const toggleTheme = () => {
 
 // 模拟注销
 const handleLogout = () => {
-  toast({
-    title: "注销成功",
-    description: "您已安全退出系统",
-  })
-  router.push('/auth/login')
+  logout()
 }
 
 // 模拟用户数据
 const user = {
-  name: '管理员',
-  email: 'admin@example.com',
-  avatar: ''
+  name: state.user?.name || '无名',
+  email: state.user?.email || '无邮箱',
+  avatar: state.user?.avatar || ''
 }
 
 // 生成面包屑

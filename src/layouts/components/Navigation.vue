@@ -1,7 +1,7 @@
 <!-- 导航菜单组件 -->
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { useLayoutStore } from '@/store/layout'
+import { useLayoutStore } from '../store/layout'
 import { Sheet, SheetContent } from '@/core/shared/components/ui/sheet'
 import {
   Collapsible,
@@ -17,7 +17,7 @@ import {
 import { useMediaQuery } from '@vueuse/core'
 import { useRoute, useRouter } from 'vue-router'
 import type { RouteRecordRaw } from 'vue-router'
-import { ChevronDown, ChevronRight } from 'lucide-vue-next'
+import { ChevronDown } from 'lucide-vue-next'
 
 const route = useRoute()
 const router = useRouter()
