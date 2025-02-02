@@ -3,7 +3,7 @@
 import Navigation from './components/Navigation.vue'
 import Header from './components/Header.vue'
 import PageTabs from './components/PageTabs.vue'
-import { useLayoutStore } from '@/store/layout'
+import { useLayoutStore } from './store/layout'
 import { watch, computed } from 'vue'
 import { useRoute } from 'vue-router'
 

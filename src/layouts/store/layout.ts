@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import type { TabPageType } from './types';
+import type { TabPageType } from '../types';
 
 export const useLayoutStore = defineStore('layout', {
   state: () => ({

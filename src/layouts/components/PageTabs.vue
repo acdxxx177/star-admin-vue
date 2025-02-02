@@ -5,7 +5,7 @@ import { useRoute, useRouter, type RouteLocationNormalizedLoadedGeneric } from '
 import { Button } from '@/core/shared/components/ui/button'
 import { Separator } from '@/core/shared/components/ui/separator'
 import { X } from 'lucide-vue-next'
-import { useLayoutStore } from '@/store/layout'
+import { useLayoutStore } from '../store/layout'
 
 const route = useRoute()
 const router = useRouter()
