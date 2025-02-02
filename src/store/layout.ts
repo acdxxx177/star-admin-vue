@@ -1,53 +1,70 @@
-import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { defineStore } from 'pinia';
+import type { TabPageType } from './types';
 
-export const useLayoutStore = defineStore('layout', () => {
-  // 控制侧边栏展开/收起状态
-  const isSidebarCollapsed = ref(false)
-  // 控制移动端侧边栏显示状态
-  const isMobileNavOpen = ref(false)
-  // 侧边栏过渡状态
-  const isTransitioning = ref(false)
+export const useLayoutStore = defineStore('layout', {
+  state: () => ({
+    // 控制侧边栏展开/收起状态
+    isSidebarCollapsed: false,
+    // 控制移动端侧边栏显示状态
+    isMobileNavOpen: false,
+    // 侧边栏过渡状态
+    isTransitioning: false,
+    // 任务栏页面列表
+    tabsPage: [] as TabPageType[],
+  }),
+  getters: {
+    // 当前侧边栏状态
+    getSidebarCollapsed: (state) => state.isSidebarCollapsed,
+    // 当前移动端导航状态
+    getMobileNavOpen: (state) => state.isMobileNavOpen,
+    // 任务栏页面列表
+    getTabsPage: (state) => state.tabsPage,
+  },
+  actions: {
+    // 设置侧边栏状态
+    setSidebarCollapsed(value: boolean) {
+      this.isSidebarCollapsed = value;
+    },
+    // 切换侧边栏状态并返回 Promise
+    toggleSidebar() {
+      if (this.isTransitioning) {
+        return Promise.reject('Transition in progress');
+      }
 
-  // 设置侧边栏状态
-  const setSidebarCollapsed = (value: boolean) => {
-    isSidebarCollapsed.value = value
-  }
+      this.isTransitioning = true;
+      this.isSidebarCollapsed = !this.isSidebarCollapsed;
 
-  // 切换侧边栏状态并返回 Promise
-  const toggleSidebar = () => {
-    if (isTransitioning.value) {
-      return Promise.reject('Transition in progress')
-    }
+      return new Promise<void>((resolve) => {
+        setTimeout(() => {
+          this.isTransitioning = false;
+          resolve();
+        }, 300); // 与 CSS 过渡时间相匹配
+      });
+    },
+    // 切换移动端导航状态
+    toggleMobileNav() {
+      this.isMobileNavOpen = !this.isMobileNavOpen;
+    },
 
-    isTransitioning.value = true
-    isSidebarCollapsed.value = !isSidebarCollapsed.value
+    // 关闭移动端导航
+    closeMobileNav() {
+      this.isMobileNavOpen = false;
+    },
 
-    return new Promise<void>((resolve) => {
-      setTimeout(() => {
-        isTransitioning.value = false
-        resolve()
-      }, 300) // 与 CSS 过渡时间相匹配
-    })
-  }
+    // 添加任务栏页面
+    addTabPage(tab: TabPageType) {
+      const index = this.tabsPage.findIndex((item) => item.path === tab.path);
+      if (index === -1) {
+        this.tabsPage.push(tab);
+      }
+    },
 
-  // 切换移动端导航状态
-  const toggleMobileNav = () => {
-    isMobileNavOpen.value = !isMobileNavOpen.value
-  }
-
-  // 关闭移动端导航
-  const closeMobileNav = () => {
-    isMobileNavOpen.value = false
-  }
-
-  return {
-    isSidebarCollapsed,
-    isMobileNavOpen,
-    isTransitioning,
-    setSidebarCollapsed,
-    toggleSidebar,
-    toggleMobileNav,
-    closeMobileNav,
-  }
-})
+    // 移除任务栏页面
+    removeTabPage(path: string) {
+      const index = this.tabsPage.findIndex((item) => item.path === path);
+      if (index !== -1) {
+        this.tabsPage.splice(index, 1);
+      }
+    },
+  },
+});

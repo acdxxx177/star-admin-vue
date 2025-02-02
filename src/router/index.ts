@@ -1,13 +1,13 @@
-import { createRouter, createWebHistory } from 'vue-router'
-import { setUpEventsRouter } from '@/router/event.router'
-import { useAuthStore } from '@/app/auth/store/auth'
-import MainLayout from '@/layouts/MainLayout.vue'
-import DefaultLayout from '@/layouts/DefaultLayout.vue'
-import { LayoutDashboard, Settings, Users } from 'lucide-vue-next'
-import type { RouteRecordRaw } from 'vue-router'
+import { createRouter, createWebHistory } from 'vue-router';
+import { setUpEventsRouter } from '@/router/event.router';
+import { useAuthStore } from '@/app/auth/store/auth';
+import MainLayout from '@/layouts/MainLayout.vue';
+import DefaultLayout from '@/layouts/DefaultLayout.vue';
+import { LayoutDashboard, Settings, Users } from 'lucide-vue-next';
+import type { RouteRecordRaw } from 'vue-router';
 
 // 导入认证相关路由
-import authRoutes from '@/app/auth/routes'
+import authRoutes from '@/app/auth/routes';
 
 const routes: RouteRecordRaw[] = [
   {
@@ -28,7 +28,7 @@ const routes: RouteRecordRaw[] = [
       // 仪表盘
       {
         path: 'dashboard',
-        name: 'dashboard',
+        name: 'DashboardPage',
         component: () => import('@/app/dashboard/pages/DashboardPage.vue'),
         meta: {
           title: '仪表盘',
@@ -50,7 +50,7 @@ const routes: RouteRecordRaw[] = [
         children: [
           {
             path: 'list',
-            name: 'users-list',
+            name: 'UserListPage',
             component: () => import('@/app/user/pages/UserListPage.vue'),
             meta: {
               title: '用户列表',
@@ -59,7 +59,7 @@ const routes: RouteRecordRaw[] = [
           },
           {
             path: 'roles',
-            name: 'users-roles',
+            name: 'RoleListPage',
             component: () => import('@/app/user/pages/RoleListPage.vue'),
             meta: {
               title: '角色管理',
@@ -81,7 +81,7 @@ const routes: RouteRecordRaw[] = [
         children: [
           {
             path: 'general',
-            name: 'settings-general',
+            name: 'GeneralSettingPage',
             component: () => import('@/app/settings/pages/GeneralSettingPage.vue'),
             meta: {
               title: '基本设置',
@@ -90,7 +90,7 @@ const routes: RouteRecordRaw[] = [
           },
           {
             path: 'security',
-            name: 'settings-security',
+            name: 'SecuritySettingPage',
             component: () => import('@/app/settings/pages/SecuritySettingPage.vue'),
             meta: {
               title: '安全设置',
@@ -101,30 +101,30 @@ const routes: RouteRecordRaw[] = [
       },
     ],
   },
-]
+];
 
 const router = createRouter({
   history: createWebHistory(),
   routes,
-})
+});
 
 // 导航守卫
-router.beforeEach((to, from, next) => {
-  const authStore = useAuthStore()
-  const requiresAuth = to.matched.some((record) => record.meta.requiresAuth)
+router.beforeEach((to, _from, next) => {
+  const authStore = useAuthStore();
+  const requiresAuth = to.matched.some((record) => record.meta.requiresAuth);
 
   // 需要认证但未登录时重定向到登录页
   if (requiresAuth && !authStore.state.isAuthenticated) {
     next({
       path: '/login',
       query: { redirect: to.fullPath },
-    })
+    });
   } else {
-    next()
+    next();
   }
-})
+});
 
 // 注册路由事件
-setUpEventsRouter(router)
+setUpEventsRouter(router);
 
-export default router
+export default router;

@@ -1,34 +1,25 @@
 <!-- 页面标签栏组件 -->
 <script setup lang="ts">
-import { ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { watch } from 'vue'
+import { useRoute, useRouter, type RouteLocationNormalizedLoadedGeneric } from 'vue-router'
 import { Button } from '@/core/shared/components/ui/button'
 import { Separator } from '@/core/shared/components/ui/separator'
 import { X } from 'lucide-vue-next'
-
-interface TabItem {
-  path: string
-  title: string
-  name: string
-}
+import { useLayoutStore } from '@/store/layout'
 
 const route = useRoute()
 const router = useRouter()
+// 使用布局Store
+const layoutStore = useLayoutStore()
 
 // 打开的标签页
-const tabs = ref<TabItem[]>([])
+const tabs = layoutStore.tabsPage
 
 // 添加新标签
-const addTab = (route: any) => {
+const addTab = (route: RouteLocationNormalizedLoadedGeneric) => {
   const { path, meta, name } = route
-  // 如果标签已存在，不重复添加
-  if (tabs.value.some(tab => tab.path === path)) return
-
-  tabs.value.push({
-    path,
-    title: meta.title as string,
-    name: name as string
-  })
+  // 添加到Store中
+  layoutStore.addTabPage({ path, title: meta.title || '', name: name as string })
 }
 
 // 关闭标签
@@ -38,13 +29,13 @@ const closeTab = (targetPath: string, event?: Event) => {
     event.stopPropagation()
   }
 
-  const index = tabs.value.findIndex(tab => tab.path === targetPath)
+  const index = tabs.findIndex(tab => tab.path === targetPath)
   if (index === -1) return
 
   // 如果关闭的是当前页面，需要跳转到其他页面
   if (targetPath === route.path) {
     // 优先跳转到右侧标签，如果没有则跳转到左侧标签
-    const nextTab = tabs.value[index + 1] || tabs.value[index - 1]
+    const nextTab = tabs[index + 1] || tabs[index - 1]
     if (nextTab) {
       router.push(nextTab.path)
     } else {
@@ -54,7 +45,7 @@ const closeTab = (targetPath: string, event?: Event) => {
   }
 
   // 移除标签
-  tabs.value.splice(index, 1)
+  tabs.splice(index, 1)
 }
 
 // 切换到指定标签

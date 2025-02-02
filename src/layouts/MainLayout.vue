@@ -7,24 +7,18 @@ import { useLayoutStore } from '@/store/layout'
 import { watch, computed } from 'vue'
 import { useRoute } from 'vue-router'
 
-const layoutStore = useLayoutStore()
+const { getTabsPage, closeMobileNav } = useLayoutStore()
 const route = useRoute()
 
 // 路由变化时关闭移动端导航
 watch(
   () => route.path,
   () => {
-    layoutStore.closeMobileNav()
+    closeMobileNav()
   }
 )
 
-// 需要缓存的组件名称列表
-const cachedViews = computed(() => {
-  return route.matched
-    .filter(item => item.components?.default != null)
-    .map(item => (item.components?.default as any).name)
-    .filter(Boolean)
-})
+const cacheViews = computed(() => getTabsPage.map((item) => item.name))
 </script>
 
 <template>
@@ -45,12 +39,12 @@ const cachedViews = computed(() => {
       <main class="flex-1 overflow-auto">
         <div class="container mx-auto p-4 lg:p-6 h-full">
           <!-- 路由页面内容 -->
-          <router-view v-slot="{ Component }">
+          <router-view v-slot="{ Component, route }">
             <transition enter-active-class="will-change-opacity duration-200 ease-out" enter-from-class="opacity-0"
               enter-to-class="opacity-100" leave-active-class="will-change-opacity duration-150 ease-in"
               leave-from-class="opacity-100" leave-to-class="opacity-0">
-              <keep-alive :include="cachedViews">
-                <component :is="Component" />
+              <keep-alive :include="cacheViews">
+                <component :is="Component" :key="route.fullPath" />
               </keep-alive>
             </transition>
           </router-view>
