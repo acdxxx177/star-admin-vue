@@ -1,29 +1,31 @@
 <!-- 用户头像下拉菜单组件 -->
 <template>
+  <!-- 用户菜单 -->
   <DropdownMenu>
-    <DropdownMenuTrigger class="focus:outline-none">
-      <div class="flex items-center gap-2">
-        <Avatar class="h-8 w-8">
-          <AvatarImage :src="user?.avatar" />
-          <AvatarFallback>
-            {{ user?.name?.[0]?.toUpperCase() ?? 'U' }}
-          </AvatarFallback>
-        </Avatar>
-        <span class="hidden text-sm font-medium md:block">
-          {{ user?.name }}
-        </span>
-      </div>
+    <DropdownMenuTrigger>
+      <Avatar class="cursor-pointer">
+        <AvatarImage :src="user.avatar" alt="用户头像" />
+        <AvatarFallback>{{ user.name.charAt(0) }}</AvatarFallback>
+      </Avatar>
     </DropdownMenuTrigger>
-    <DropdownMenuContent align="end" class="w-56">
-      <DropdownMenuLabel>我的账户</DropdownMenuLabel>
+
+    <DropdownMenuContent class="w-56">
+      <DropdownMenuLabel>
+        <div class="flex flex-col space-y-1">
+          <p class="text-sm font-medium leading-none">{{ user.name }}</p>
+          <p class="text-xs leading-none text-muted-foreground">
+            {{ user.email }}
+          </p>
+        </div>
+      </DropdownMenuLabel>
       <DropdownMenuSeparator />
-      <DropdownMenuItem>
+      <DropdownMenuItem @click="router.push('/settings/profile')">
         <User class="mr-2 h-4 w-4" />
         <span>个人信息</span>
       </DropdownMenuItem>
-      <DropdownMenuItem>
+      <DropdownMenuItem @click="router.push('/settings')">
         <Settings class="mr-2 h-4 w-4" />
-        <span>设置</span>
+        <span>系统设置</span>
       </DropdownMenuItem>
       <DropdownMenuSeparator />
       <DropdownMenuItem @click="handleLogout">
@@ -35,28 +37,34 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
-import { User, Settings, LogOut } from 'lucide-vue-next'
+import { Avatar, AvatarFallback, AvatarImage } from '@/core/shared/components/ui/avatar'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger
+} from '@/core/shared/components/ui/dropdown-menu'
+import {
+  Settings,
+  LogOut,
+  User,
+} from 'lucide-vue-next'
 import { useAuthStore } from '@/app/auth/store/auth'
-import { useToast } from '@/core/shared/components/ui/toast'
+import { useRouter } from 'vue-router'
+const router = useRouter()
+const { logout, state } = useAuthStore()
 
-const authStore = useAuthStore()
-const { toast } = useToast()
-const user = computed(() => authStore.state.user)
+// 注销
+const handleLogout = () => {
+  logout()
+}
 
-const handleLogout = async () => {
-  try {
-    await authStore.logout()
-    toast({
-      title: '退出成功',
-      description: '已安全退出系统',
-    })
-  } catch (error) {
-    toast({
-      variant: 'destructive',
-      title: '退出失败',
-      description: '请稍后重试',
-    })
-  }
+// 用户数据
+const user = {
+  name: state.user?.name || '无名',
+  email: state.user?.email || '无邮箱',
+  avatar: state.user?.avatar || ''
 }
 </script>

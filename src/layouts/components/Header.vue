@@ -1,15 +1,6 @@
 <!-- 顶部标题栏组件 -->
 <script setup lang="ts">
 import { Button } from '@/core/shared/components/ui/button'
-import { Avatar, AvatarFallback, AvatarImage } from '@/core/shared/components/ui/avatar'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger
-} from '@/core/shared/components/ui/dropdown-menu'
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -17,11 +8,9 @@ import {
   BreadcrumbList,
   BreadcrumbSeparator
 } from '@/core/shared/components/ui/breadcrumb'
+import UserMenu from './UserMenu.vue'
 import {
   Bell,
-  Settings,
-  LogOut,
-  User,
   Moon,
   Sun,
   Menu,
@@ -30,30 +19,16 @@ import {
 import { ref, computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useLayoutStore } from '../store/layout'
-import { useAuthStore } from '@/app/auth/store/auth'
 
 const router = useRouter()
 const route = useRoute()
 const layoutStore = useLayoutStore()
-const { logout, state } = useAuthStore()
 const isDark = ref(false)
 
 // 切换主题
 const toggleTheme = () => {
   isDark.value = !isDark.value
   // 这里添加切换主题的具体实现
-}
-
-// 模拟注销
-const handleLogout = () => {
-  logout()
-}
-
-// 模拟用户数据
-const user = {
-  name: state.user?.name || '无名',
-  email: state.user?.email || '无邮箱',
-  avatar: state.user?.avatar || ''
 }
 
 // 生成面包屑
@@ -113,40 +88,8 @@ const breadcrumbs = computed(() => {
           <Moon v-else class="h-5 w-5" />
         </Button>
 
-        <!-- 用户菜单 -->
-        <DropdownMenu>
-          <DropdownMenuTrigger>
-            <Avatar class="cursor-pointer">
-              <AvatarImage :src="user.avatar" alt="用户头像" />
-              <AvatarFallback>{{ user.name.charAt(0) }}</AvatarFallback>
-            </Avatar>
-          </DropdownMenuTrigger>
+        <UserMenu></UserMenu>
 
-          <DropdownMenuContent class="w-56">
-            <DropdownMenuLabel>
-              <div class="flex flex-col space-y-1">
-                <p class="text-sm font-medium leading-none">{{ user.name }}</p>
-                <p class="text-xs leading-none text-muted-foreground">
-                  {{ user.email }}
-                </p>
-              </div>
-            </DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem @click="router.push('/settings/profile')">
-              <User class="mr-2 h-4 w-4" />
-              <span>个人信息</span>
-            </DropdownMenuItem>
-            <DropdownMenuItem @click="router.push('/settings')">
-              <Settings class="mr-2 h-4 w-4" />
-              <span>系统设置</span>
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem @click="handleLogout">
-              <LogOut class="mr-2 h-4 w-4" />
-              <span>退出登录</span>
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
       </div>
     </div>
   </header>
