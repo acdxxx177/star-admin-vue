@@ -3,8 +3,10 @@ import { setUpEventsRouter } from '@/router/event.router';
 import { useAuthStore } from '@/app/auth/store/auth';
 import MainLayout from '@/layouts/MainLayout.vue';
 import DefaultLayout from '@/layouts/DefaultLayout.vue';
-import { LayoutDashboard, Settings, Users } from 'lucide-vue-next';
 import type { RouteRecordRaw } from 'vue-router';
+import DashBoardRoute from '@/app/dashboard/routes';
+import UserRoute from '@/app/user/routes';
+import SettingsRoute from '@/app/settings/routes';
 
 // 导入认证相关路由
 import authRoutes from '@/app/auth/routes';
@@ -26,79 +28,11 @@ const routes: RouteRecordRaw[] = [
     meta: { requiresAuth: true },
     children: [
       // 仪表盘
-      {
-        path: 'dashboard',
-        name: 'DashboardPage',
-        component: () => import('@/app/dashboard/pages/DashboardPage.vue'),
-        meta: {
-          title: '仪表盘',
-          icon: LayoutDashboard,
-          order: 1,
-          nav: true,
-        },
-      },
+      ...DashBoardRoute,
       // 用户管理
-      {
-        path: 'users',
-        redirect: '/users/list',
-        meta: {
-          title: '用户管理',
-          icon: Users,
-          order: 2,
-          nav: true,
-        },
-        children: [
-          {
-            path: 'list',
-            name: 'UserListPage',
-            component: () => import('@/app/user/pages/UserListPage.vue'),
-            meta: {
-              title: '用户列表',
-              nav: true,
-            },
-          },
-          {
-            path: 'roles',
-            name: 'RoleListPage',
-            component: () => import('@/app/user/pages/RoleListPage.vue'),
-            meta: {
-              title: '角色管理',
-              nav: true,
-            },
-          },
-        ],
-      },
+      UserRoute,
       // 系统设置
-      {
-        path: 'settings',
-        redirect: '/settings/general',
-        meta: {
-          title: '系统设置',
-          icon: Settings,
-          order: 3,
-          nav: true,
-        },
-        children: [
-          {
-            path: 'general',
-            name: 'GeneralSettingPage',
-            component: () => import('@/app/settings/pages/GeneralSettingPage.vue'),
-            meta: {
-              title: '基本设置',
-              nav: true,
-            },
-          },
-          {
-            path: 'security',
-            name: 'SecuritySettingPage',
-            component: () => import('@/app/settings/pages/SecuritySettingPage.vue'),
-            meta: {
-              title: '安全设置',
-              nav: true,
-            },
-          },
-        ],
-      },
+      SettingsRoute,
     ],
   },
 ];
