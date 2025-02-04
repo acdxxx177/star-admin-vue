@@ -1,5 +1,24 @@
-# Vue 3 + TypeScript + Vite
+# Star前端服务API
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+## 项目简介
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+这是一个部署在 Cloudflare Workers 上的前端,数据库来管理用户、角色、权限和菜单。该项目提供了一个灵活且可扩展的系统,用于处理身份验证、授权和应用程序结构管理。
+
+## 主要功能
+
+- 用户管理
+- 角色管理
+- 权限控制
+- 菜单管理
+
+## 用到的库
+
+1. [VUE3](https://cn.vuejs.org/) - 前端框架
+2. [Vite](https://vitejs.cn/) - 前端打包工具
+3. [Shadcn Vue](https://www.shadcn-vue.com/) 前端组件库
+4. [Radix Vue](https://www.radix-vue.com/) 前端无头组件库
+5. [VUE USE](https://vueuse.org/) vue工具库
+6. [Pinia](https://pinia.vuejs.org/zh/) VUE状态管理库
+7. [tailwindcss](https://tailwindcss.com/) CSS原子化组件
+8. [vee-validate](https://vee-validate.logaretm.com/v4/) 表单校验框架
+9. [Zod](https://zod.dev/README_ZH) - TypeScript 优先的模式声明和验证库
