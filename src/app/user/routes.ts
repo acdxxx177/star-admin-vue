@@ -14,7 +14,7 @@ const routes: RouteRecordRaw = {
     {
       path: 'list',
       name: 'UserListPage',
-      component: () => import('@/app/user/pages/UserListPage.vue'),
+      component: () => import('@/app/user/page/index.vue'),
       meta: {
         title: '用户列表',
         nav: true,

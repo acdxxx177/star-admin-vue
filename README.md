@@ -22,3 +22,4 @@
 7. [tailwindcss](https://tailwindcss.com/) CSS原子化组件
 8. [vee-validate](https://vee-validate.logaretm.com/v4/) 表单校验框架
 9. [Zod](https://zod.dev/README_ZH) - TypeScript 优先的模式声明和验证库
+10. [vxe-table](https://vxetable.cn/#/demo/list) 表格组件
