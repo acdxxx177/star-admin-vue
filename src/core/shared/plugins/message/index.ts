@@ -1,9 +1,9 @@
-import type { App } from 'vue'
-import { Events, type AuthEvent } from '@/core/shared/events'
-import { initToastService, destroyToastService, type Callbacks } from '../global-events'
-import { createMessageHandler } from './creatMessageFactroy'
+import type { App } from 'vue';
+import { Events, type AuthEvent } from '@/core/shared/events';
+import { initToastService, destroyToastService, type Callbacks } from '../global-events';
+import { createMessageHandler } from './creatMessageFactroy';
 // 销毁监听收集
-export const cleanupCallbacks: (() => void)[] = []
+export const cleanupCallbacks: (() => void)[] = [];
 
 // 注册消息全局插件
 export const GlobalToastEventsPlugin = {
@@ -34,16 +34,22 @@ export const GlobalToastEventsPlugin = {
         title: '激活成功',
         getDescription: () => '账号已激活!!',
       }),
-    ]
+      // 全局错误回调
+      createMessageHandler({
+        event: Events.GLOBAL_ERROR,
+        title: '错误',
+        getDescription: ({ message }) => message,
+      }),
+    ];
     // 初始化独立实例
-    initToastService(Callbacks)
+    initToastService(Callbacks);
 
     // 应用卸载时清理
-    const originalUnmount = app.unmount
+    const originalUnmount = app.unmount;
     app.unmount = () => {
-      cleanupCallbacks.forEach((clean) => clean())
-      destroyToastService()
-      originalUnmount()
-    }
+      cleanupCallbacks.forEach((clean) => clean());
+      destroyToastService();
+      originalUnmount();
+    };
   },
-}
+};
