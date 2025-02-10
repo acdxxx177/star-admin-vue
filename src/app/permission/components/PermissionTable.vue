@@ -1,22 +1,24 @@
 <template>
-  <vxe-table :data="data" ref='table'>
-    <vxe-column type="seq" width="70"></vxe-column>
-    <vxe-column field="resource" title="资源名字"></vxe-column>
-    <vxe-column field="action" title="操作"></vxe-column>
-    <vxe-column field="description" title="描述"></vxe-column>
-    <vxe-column field="createdAt" title="创建时间" :formatter="formatDate"></vxe-column>
-    <vxe-column field="updatedAt" title="更新时间" :formatter="formatDate"></vxe-column>
-    <vxe-column>
-      <template #default="{ row }">
-        <Button variant="link" @Click="handleChange(row)">编辑</Button>
-        <PermissionDelPopover :row="row" @delete="handleDelete" />
-      </template>
-    </vxe-column>
-  </vxe-table>
+  <div>
+    <vxe-table :data="data" ref='table'>
+      <vxe-column type="seq" width="70"></vxe-column>
+      <vxe-column field="resource" title="资源名字"></vxe-column>
+      <vxe-column field="action" title="操作"></vxe-column>
+      <vxe-column field="description" title="描述"></vxe-column>
+      <vxe-column field="createdAt" title="创建时间" :formatter="formatDate"></vxe-column>
+      <vxe-column field="updatedAt" title="更新时间" :formatter="formatDate"></vxe-column>
+      <vxe-column>
+        <template #default="{ row }">
+          <Button variant="link" @Click="handleChange(row)">编辑</Button>
+          <PermissionDelPopover :row="row" @delete="handleDelete" />
+        </template>
+      </vxe-column>
+    </vxe-table>
+  </div>
 </template>
 <script setup lang="ts">
 import { useTemplateRef } from 'vue'
-import { type VxeColumnPropTypes, type VxeTableInstance, VxeTable, VxeColumn } from 'vxe-table'
+import { type VxeColumnPropTypes, type VxeTableInstance, VxeTable, VxeColumn, VxePager } from 'vxe-table'
 import { Button } from '@/core/shared/components/ui/button';
 import { useDateFormat } from '@vueuse/core'
 import PermissionDelPopover from './PermissionDelPopover.vue'
