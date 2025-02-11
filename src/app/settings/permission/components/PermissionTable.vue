@@ -18,13 +18,13 @@
 </template>
 <script setup lang="ts">
 import { useTemplateRef } from 'vue'
-import { type VxeColumnPropTypes, type VxeTableInstance, VxeTable, VxeColumn, VxePager } from 'vxe-table'
+import { type VxeTableInstance, VxeTable, VxeColumn, VxePager } from 'vxe-table'
 import { Button } from '@/core/shared/components/ui/button';
-import { useDateFormat } from '@vueuse/core'
 import PermissionDelPopover from './PermissionDelPopover.vue'
+import { useFormatData } from '@/core/utils/format-data'
 import type { PermissionType } from '../types'
 
-defineProps<{
+const props = defineProps<{
   data: PermissionType[]
 }>()
 
@@ -62,9 +62,6 @@ const handleDelete = async (row: PermissionType, resolve: (isSucceed: boolean) =
 }
 /**
  * 日期格式化
- * @param param0 单元格值
  */
-const formatDate: VxeColumnPropTypes.Formatter<PermissionType> = ({ cellValue }) => {
-  return useDateFormat(cellValue, 'YYYY-MM-DD HH:mm:ss', { locales: 'zh-CN' }).value
-}
+const formatDate = useFormatData<PermissionType>()
 </script>

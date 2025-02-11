@@ -25,16 +25,8 @@
           <span>{{ row.isDisabled ? '已禁用' : '未禁用' }}</span>
         </template>
       </vxe-column>
-      <vxe-column field="createdAt" title="创建时间">
-        <template #default="{ row }">
-          {{ formatDate(row.createdAt) }}
-        </template>
-      </vxe-column>
-      <vxe-column field="updatedAt" title="更新时间">
-        <template #default="{ row }">
-          {{ formatDate(row.updatedAt) }}
-        </template>
-      </vxe-column>
+      <vxe-column field="createdAt" title="创建时间" :formatter="formatDate"></vxe-column>
+      <vxe-column field="updatedAt" title="更新时间" :formatter="formatDate"></vxe-column>
     </vxe-table>
     <table-pagination class="float-right mt-1.5" :total="total" v-model:current-page="currentPage" :page-size="pageSize"
       @update:currentPage="(page) => emit('pageChange', page)"></table-pagination>
@@ -47,8 +39,8 @@ import { VxeTable, VxeColumn } from 'vxe-table'
 import { Avatar, AvatarFallback, AvatarImage } from '@/core/shared/components/ui/avatar'
 import { Tag } from '@/core/shared/components/ui/tag'
 import { Switch } from '@/core/shared/components/ui/switch';
-import { useDateFormat } from '@vueuse/core'
 import { TablePagination } from '@/core/shared/components/globe/table-pagination'
+import { useFormatData } from '@/core/utils/format-data'
 
 defineProps<{
   data: User[]
@@ -76,8 +68,9 @@ const changeDisabled = async (row: User) => {
   row.isDisabled = user.isDisabled
 }
 
-const formatDate = (date: string) => {
-  return useDateFormat(date, 'YYYY-MM-DD HH:mm:ss', { locales: 'zh-CN' })
-}
+/**
+ * 日期格式化
+ */
+const formatDate = useFormatData<User>()
 
 </script>
