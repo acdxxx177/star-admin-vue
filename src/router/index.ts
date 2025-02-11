@@ -5,9 +5,7 @@ import MainLayout from '@/layouts/MainLayout.vue';
 import DefaultLayout from '@/layouts/DefaultLayout.vue';
 import type { RouteRecordRaw } from 'vue-router';
 import DashBoardRoute from '@/app/dashboard/routes';
-import UserRoute from '@/app/user/routes';
 import SettingsRoute from '@/app/settings/routes';
-import PermissionRoute from '@/app/permission/routers';
 
 // 导入认证相关路由
 import authRoutes from '@/app/auth/routes';
@@ -30,10 +28,6 @@ const routes: RouteRecordRaw[] = [
     children: [
       // 仪表盘
       ...DashBoardRoute,
-      // 用户管理
-      UserRoute,
-      // 权限管理
-      PermissionRoute,
       // 系统设置
       SettingsRoute,
     ],

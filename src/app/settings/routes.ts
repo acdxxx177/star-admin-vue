@@ -1,5 +1,7 @@
 import type { RouteRecordRaw } from 'vue-router';
 import { Settings } from 'lucide-vue-next';
+import { default as Users } from './user/routes';
+import { default as Permission } from './permission/routers';
 
 const routes: RouteRecordRaw = {
   path: 'settings',
@@ -10,26 +12,7 @@ const routes: RouteRecordRaw = {
     order: 3,
     nav: true,
   },
-  children: [
-    {
-      path: 'general',
-      name: 'GeneralSettingPage',
-      component: () => import('@/app/settings/pages/GeneralSettingPage.vue'),
-      meta: {
-        title: '基本设置',
-        nav: true,
-      },
-    },
-    {
-      path: 'security',
-      name: 'SecuritySettingPage',
-      component: () => import('@/app/settings/pages/SecuritySettingPage.vue'),
-      meta: {
-        title: '安全设置',
-        nav: true,
-      },
-    },
-  ],
+  children: [Users, Permission],
 };
 
 export default routes;

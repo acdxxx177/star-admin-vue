@@ -24,8 +24,8 @@ import {
 import type { PermissionType } from '../types';
 import PermissionTable from '../components/PermissionTable.vue';
 import { useCreatFiled, useUpdateFiled, useUpdateDependencies } from '../config';
-import { createPermissionSchema, updatePermissionSchema } from '../schema/';
-import type { CreatePermissionDto, UpdatePermissionDto } from '../schema/';
+import { createPermissionSchema, updatePermissionSchema } from '../schema';
+import type { CreatePermissionDto, UpdatePermissionDto } from '../schema';
 import { eventHub, Events } from '@/core/shared/events';
 import { useDialogForm } from '@/core/shared/components/globe/dialog-form';
 
