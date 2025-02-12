@@ -10,7 +10,7 @@
       <vxe-column>
         <template #default="{ row }">
           <Button variant="link" @Click="handleChange(row)">编辑</Button>
-          <PermissionDelPopover :row="row" @delete="handleDelete" />
+          <DeletePopover :row="row" @delete="handleDelete" />
         </template>
       </vxe-column>
     </vxe-table>
@@ -18,13 +18,13 @@
 </template>
 <script setup lang="ts">
 import { useTemplateRef } from 'vue'
-import { type VxeTableInstance, VxeTable, VxeColumn, VxePager } from 'vxe-table'
+import { type VxeTableInstance, VxeTable, VxeColumn } from 'vxe-table'
 import { Button } from '@/core/shared/components/ui/button';
-import PermissionDelPopover from './PermissionDelPopover.vue'
+import { DeletePopover } from '@/core/shared/components/globe/delete-popover'
 import { useFormatData } from '@/core/utils/format-data'
 import type { PermissionType } from '../types'
 
-const props = defineProps<{
+defineProps<{
   data: PermissionType[]
 }>()
 

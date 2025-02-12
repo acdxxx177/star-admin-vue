@@ -1,21 +1,21 @@
-import type { Dependency, Config } from '@/core/shared/components/ui/auto-form/interface';
-import type { ZodObjectOrWrapped } from '@/core/shared/components/ui/auto-form/utils';
-import type { FormContext, GenericObject } from 'vee-validate';
-import type { z } from 'zod';
-import { createApp, h, ref } from 'vue';
-import DialogForm from './DialogForm.vue';
+import type { Dependency, Config } from '@/core/shared/components/ui/auto-form/interface'
+import type { ZodObjectOrWrapped } from '@/core/shared/components/ui/auto-form/utils'
+import type { FormContext, GenericObject } from 'vee-validate'
+import type { z } from 'zod'
+import { createApp, h, ref } from 'vue'
+import DialogForm from './DialogForm.vue'
 
-type DialogForm<T extends ZodObjectOrWrapped> = {
-  title: string;
-  description: string;
-  schema: T;
-  filed?: Config<z.infer<T>>;
-  dependencies?: Dependency<z.infer<T>>[];
-  form?: FormContext<GenericObject>;
-  onSubmit: (data: z.TypeOf<T>) => void;
-};
-export function useDialogForm<T extends ZodObjectOrWrapped>(prpos: DialogForm<T>) {
-  const openModel = ref(true);
+type DialogFormType<T extends ZodObjectOrWrapped> = {
+  title: string
+  description: string
+  schema: T
+  filed?: Config<z.infer<T>>
+  dependencies?: Dependency<z.infer<T>>[]
+  form?: FormContext<GenericObject>
+  onSubmit: (data: z.TypeOf<T>) => void
+}
+export function useDialogForm<T extends ZodObjectOrWrapped>(prpos: DialogFormType<T>) {
+  const openModel = ref(true)
   const dialogForm = () =>
     h(DialogForm<T>, {
       title: prpos.title,
@@ -26,9 +26,9 @@ export function useDialogForm<T extends ZodObjectOrWrapped>(prpos: DialogForm<T>
       form: prpos.form,
       open: openModel.value,
       'onUpdate:open': (open: boolean) => {
-        openModel.value = open;
+        openModel.value = open
         if (!open) {
-          umount();
+          umount()
         }
       },
       onSubmit: async (
@@ -37,25 +37,25 @@ export function useDialogForm<T extends ZodObjectOrWrapped>(prpos: DialogForm<T>
         reject: (reject: unknown) => void,
       ) => {
         try {
-          await prpos.onSubmit(data);
-          resolve(true);
+          await prpos.onSubmit(data)
+          resolve(true)
         } catch (error) {
-          reject(error);
+          reject(error)
         }
       },
-    });
+    })
 
-  const app = createApp(dialogForm);
-  const div = document.createElement('div');
-  div.id = 'dialog-form';
-  app.mount(div);
-  document.body.appendChild(div);
+  const app = createApp(dialogForm)
+  const div = document.createElement('div')
+  div.id = 'dialog-form'
+  app.mount(div)
+  document.body.appendChild(div)
 
   function umount() {
-    openModel.value = false;
+    openModel.value = false
     setTimeout(() => {
-      app.unmount();
-      document.body.removeChild(div);
-    }, 1000);
+      app.unmount()
+      document.body.removeChild(div)
+    }, 1000)
   }
 }

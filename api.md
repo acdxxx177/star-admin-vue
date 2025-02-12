@@ -406,17 +406,15 @@ GET /api/audit-log?page=1&pageSize=10&startDate=2023-01-01&endDate=2023-01-31&st
       "success": true,
       "code": 0,
       "message": "获取角色列表成功",
-      "data": {
-        "list": [
-          {
-            "id": "角色ID",
-            "name": "角色名称",
-            "description": "角色描述",
-            "createdAt": "创建时间",
-            "updatedAt": "更新时间"
-          }
-        ]
-      }
+      "data": [
+        {
+          "id": "角色ID",
+          "name": "角色名称",
+          "description": "角色描述",
+          "createdAt": "创建时间",
+          "updatedAt": "更新时间"
+        }
+      ]
     }
     ```
 

@@ -21,7 +21,7 @@
   </Popover>
 </template>
 
-<script setup lang="ts">
+<script setup lang="ts" generic="T">
 import { ref } from 'vue'
 import { Button } from '@/core/shared/components/ui/button';
 import { Popover, PopoverTrigger, PopoverContent } from '@/core/shared/components/ui/popover'
@@ -33,11 +33,11 @@ const open = ref(false)
 const loading = ref(false)
 
 const props = defineProps<{
-  row: any
+  row: T
 }>()
 
 const emit = defineEmits<{
-  (e: 'delete', row: any, resolve: (isSucceed: boolean) => void, reject: (reject: unknown) => void): void
+  (e: 'delete', row: T, resolve: (isSucceed: boolean) => void, reject: (reject: unknown) => void): void
 }>()
 
 const handleDelete = async () => {
