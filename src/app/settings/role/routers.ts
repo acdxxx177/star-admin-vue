@@ -1,15 +1,13 @@
-import type { RouteRecordRaw } from 'vue-router';
-import { Users } from 'lucide-vue-next';
+import type { RouteRecordRaw } from 'vue-router'
 
 const routes: RouteRecordRaw = {
-  path: 'users',
-  // component: () => import('@/app/settings/role/page/RoleListPage.vue'),
+  path: 'roles',
+  component: () => import('@/app/settings/role/page/index.vue'),
   meta: {
     title: '角色管理',
-    icon: Users,
     order: 2,
     nav: true,
   },
-};
+}
 
-export default routes;
+export default routes
