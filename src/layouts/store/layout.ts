@@ -1,5 +1,5 @@
-import { defineStore } from 'pinia';
-import type { TabPageType } from '../types';
+import { defineStore } from 'pinia'
+import type { TabPageType } from '../types'
 
 export const useLayoutStore = defineStore('layout', {
   state: () => ({
@@ -23,48 +23,48 @@ export const useLayoutStore = defineStore('layout', {
   actions: {
     // 设置侧边栏状态
     setSidebarCollapsed(value: boolean) {
-      this.isSidebarCollapsed = value;
+      this.isSidebarCollapsed = value
     },
     // 切换侧边栏状态并返回 Promise
     toggleSidebar() {
       if (this.isTransitioning) {
-        return Promise.reject('Transition in progress');
+        return Promise.reject('Transition in progress')
       }
 
-      this.isTransitioning = true;
-      this.isSidebarCollapsed = !this.isSidebarCollapsed;
+      this.isTransitioning = true
+      this.isSidebarCollapsed = !this.isSidebarCollapsed
 
       return new Promise<void>((resolve) => {
         setTimeout(() => {
-          this.isTransitioning = false;
-          resolve();
-        }, 300); // 与 CSS 过渡时间相匹配
-      });
+          this.isTransitioning = false
+          resolve()
+        }, 300) // 与 CSS 过渡时间相匹配
+      })
     },
     // 切换移动端导航状态
     toggleMobileNav() {
-      this.isMobileNavOpen = !this.isMobileNavOpen;
+      this.isMobileNavOpen = !this.isMobileNavOpen
     },
 
     // 关闭移动端导航
     closeMobileNav() {
-      this.isMobileNavOpen = false;
+      this.isMobileNavOpen = false
     },
 
     // 添加任务栏页面
     addTabPage(tab: TabPageType) {
-      const index = this.tabsPage.findIndex((item) => item.path === tab.path);
+      const index = this.tabsPage.findIndex((item) => item.path === tab.path)
       if (index === -1) {
-        this.tabsPage.push(tab);
+        this.tabsPage.push(tab)
       }
     },
 
     // 移除任务栏页面
     removeTabPage(path: string) {
-      const index = this.tabsPage.findIndex((item) => item.path === path);
+      const index = this.tabsPage.findIndex((item) => item.path === path)
       if (index !== -1) {
-        this.tabsPage.splice(index, 1);
+        this.tabsPage.splice(index, 1)
       }
     },
   },
-});
+})

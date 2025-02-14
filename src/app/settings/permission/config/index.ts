@@ -1,9 +1,9 @@
-import type { CreatePermissionDto, UpdatePermissionDto } from '../schema/index';
+import type { CreatePermissionDto, UpdatePermissionDto } from '../schema/index'
 import {
   type Dependency,
   type Config,
   DependencyType,
-} from '@/core/shared/components/ui/auto-form/interface';
+} from '@/core/shared/components/ui/auto-form/interface'
 
 /**
  * 创建权限的表单字段
@@ -32,8 +32,8 @@ export const useCreatFiled = (): Config<CreatePermissionDto> => {
         placeholder: '请输入描述',
       },
     },
-  };
-};
+  }
+}
 
 /**
  * 更新权限的表单字段
@@ -65,8 +65,8 @@ export const useUpdateFiled = (): Config<UpdatePermissionDto> => {
         placeholder: '请输入描述',
       },
     },
-  };
-};
+  }
+}
 
 /**
  * AutoFrom更新权限时隐藏ID
@@ -80,5 +80,5 @@ export const useUpdateDependencies = (): Dependency<UpdatePermissionDto>[] => {
       targetField: 'id',
       when: (_) => true,
     },
-  ];
-};
+  ]
+}

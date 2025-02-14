@@ -5,7 +5,7 @@ const props = defineProps({
     type: String as () => 'success' | 'error' | 'warning' | 'info' | 'default',
     default: 'default',
   },
-});
+})
 </script>
 
 <template>

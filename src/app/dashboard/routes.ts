@@ -1,5 +1,5 @@
-import type { RouteRecordRaw } from 'vue-router';
-import { LayoutDashboard } from 'lucide-vue-next';
+import type { RouteRecordRaw } from 'vue-router'
+import { LayoutDashboard } from 'lucide-vue-next'
 
 const routes: RouteRecordRaw[] = [
   // 仪表盘
@@ -14,6 +14,6 @@ const routes: RouteRecordRaw[] = [
       nav: true,
     },
   },
-];
+]
 
-export default routes;
+export default routes

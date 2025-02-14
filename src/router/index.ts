@@ -1,14 +1,14 @@
-import { createRouter, createWebHistory } from 'vue-router';
-import { setUpEventsRouter } from '@/router/event.router';
-import { useAuthStore } from '@/app/auth/store/auth';
-import MainLayout from '@/layouts/MainLayout.vue';
-import DefaultLayout from '@/layouts/DefaultLayout.vue';
-import type { RouteRecordRaw } from 'vue-router';
-import DashBoardRoute from '@/app/dashboard/routes';
-import SettingsRoute from '@/app/settings/routes';
+import { createRouter, createWebHistory } from 'vue-router'
+import { setUpEventsRouter } from '@/router/event.router'
+import { useAuthStore } from '@/app/auth/store/auth'
+import MainLayout from '@/layouts/MainLayout.vue'
+import DefaultLayout from '@/layouts/DefaultLayout.vue'
+import type { RouteRecordRaw } from 'vue-router'
+import DashBoardRoute from '@/app/dashboard/routes'
+import SettingsRoute from '@/app/settings/routes'
 
 // 导入认证相关路由
-import authRoutes from '@/app/auth/routes';
+import authRoutes from '@/app/auth/routes'
 
 const routes: RouteRecordRaw[] = [
   {
@@ -32,30 +32,30 @@ const routes: RouteRecordRaw[] = [
       SettingsRoute,
     ],
   },
-];
+]
 
 const router = createRouter({
   history: createWebHistory(),
   routes,
-});
+})
 
 // 导航守卫
 router.beforeEach((to, _from, next) => {
-  const authStore = useAuthStore();
-  const requiresAuth = to.matched.some((record) => record.meta.requiresAuth);
+  const authStore = useAuthStore()
+  const requiresAuth = to.matched.some((record) => record.meta.requiresAuth)
 
   // 需要认证但未登录时重定向到登录页
   if (requiresAuth && !authStore.state.isAuthenticated) {
     next({
       path: '/login',
       query: { redirect: to.fullPath },
-    });
+    })
   } else {
-    next();
+    next()
   }
-});
+})
 
 // 注册路由事件
-setUpEventsRouter(router);
+setUpEventsRouter(router)
 
-export default router;
+export default router

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Input } from '@/core/shared/components/ui/input';
-import { Button } from '@/core/shared/components/ui/button';
+import { Input } from '@/core/shared/components/ui/input'
+import { Button } from '@/core/shared/components/ui/button'
 import { Search } from 'lucide-vue-next'
 
 const keyword = ref('')

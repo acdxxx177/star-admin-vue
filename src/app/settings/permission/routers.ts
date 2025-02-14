@@ -1,4 +1,4 @@
-import type { RouteRecordRaw } from 'vue-router';
+import type { RouteRecordRaw } from 'vue-router'
 export default {
   path: 'permission',
   component: () => import('@/app/settings/permission/page/PermissionManagementPage.vue'),
@@ -7,4 +7,4 @@ export default {
     order: 3,
     nav: true,
   },
-} as RouteRecordRaw;
+} as RouteRecordRaw

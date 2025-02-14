@@ -38,7 +38,7 @@ import type { User } from '../types'
 import { VxeTable, VxeColumn } from 'vxe-table'
 import { Avatar, AvatarFallback, AvatarImage } from '@/core/shared/components/ui/avatar'
 import { Tag } from '@/core/shared/components/ui/tag'
-import { Switch } from '@/core/shared/components/ui/switch';
+import { Switch } from '@/core/shared/components/ui/switch'
 import { TablePagination } from '@/core/shared/components/globe/table-pagination'
 import { useFormatData } from '@/core/utils/format-data'
 

@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from 'zod'
 
 /**
  * 创建权限验证请求参数
@@ -16,7 +16,7 @@ interface UpdatePermissionParmsType extends CreatPermissionParmsType {
   id: string;
 }
 // 创建权限的默认值
-const defaultValue = { resource: '', action: '', description: '' };
+const defaultValue = { resource: '', action: '', description: '' }
 
 /**
  * 创建权限请求验证模式
@@ -37,19 +37,19 @@ export const createPermissionSchema = (value: CreatPermissionParmsType = default
       .default(value.action),
     /** 权限描述 */
     description: z.string().max(200, '描述长度最多200个字符').optional().default(value.description),
-  });
-};
+  })
+}
 
 /**
  * 更新权限请求验证模式
  */
 export const updatePermissionSchema = (value: UpdatePermissionParmsType) => {
-  const { id, ...rest } = value;
+  const { id, ...rest } = value
   return createPermissionSchema(rest).extend({
     /** 权限ID */
     id: z.string().uuid().default(id),
-  });
-};
+  })
+}
 
 /**
  * 删除权限请求验证模式
@@ -57,7 +57,7 @@ export const updatePermissionSchema = (value: UpdatePermissionParmsType) => {
 export const deletePermissionSchema = z.object({
   /** 权限ID */
   id: z.string().uuid(),
-});
+})
 
 /**
  * 检查权限请求验证模式
@@ -67,7 +67,7 @@ export const checkPermissionSchema = z.object({
   resource: z.string(),
   /** 操作类型 */
   action: z.string(),
-});
+})
 
 // 导出验证模式对应的类型定义
 export type CreatePermissionDto = z.infer<ReturnType<typeof createPermissionSchema>>;

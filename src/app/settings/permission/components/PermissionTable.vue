@@ -19,7 +19,7 @@
 <script setup lang="ts">
 import { useTemplateRef } from 'vue'
 import { type VxeTableInstance, VxeTable, VxeColumn } from 'vxe-table'
-import { Button } from '@/core/shared/components/ui/button';
+import { Button } from '@/core/shared/components/ui/button'
 import { DeletePopover } from '@/core/shared/components/globe/delete-popover'
 import { useFormatData } from '@/core/utils/format-data'
 import type { PermissionType } from '../types'

@@ -13,32 +13,32 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
-import { Button } from '@/core/shared/components/ui/button';
+import { ref, onMounted } from 'vue'
+import { Button } from '@/core/shared/components/ui/button'
 import {
   getPermissionsList,
   createPermission,
   updatePermission,
   deletePermission,
-} from '../api';
-import type { PermissionType } from '../types';
-import PermissionTable from '../components/PermissionTable.vue';
-import { useCreatFiled, useUpdateFiled, useUpdateDependencies } from '../config';
-import { createPermissionSchema, updatePermissionSchema } from '../schema';
-import type { CreatePermissionDto, UpdatePermissionDto } from '../schema';
-import { eventHub, Events } from '@/core/shared/events';
-import { useDialogForm } from '@/core/shared/components/globe/dialog-form';
+} from '../api'
+import type { PermissionType } from '../types'
+import PermissionTable from '../components/PermissionTable.vue'
+import { useCreatFiled, useUpdateFiled, useUpdateDependencies } from '../config'
+import { createPermissionSchema, updatePermissionSchema } from '../schema'
+import type { CreatePermissionDto, UpdatePermissionDto } from '../schema'
+import { eventHub, Events } from '@/core/shared/events'
+import { useDialogForm } from '@/core/shared/components/globe/dialog-form'
 
-const permissions = ref<PermissionType[]>([]);
+const permissions = ref<PermissionType[]>([])
 
 // 获取权限列表
 const fetchPermissions = async () => {
   try {
-    permissions.value = await getPermissionsList();
+    permissions.value = await getPermissionsList()
   } catch (error) {
-    console.error('获取权限列表失败:', error);
+    console.error('获取权限列表失败:', error)
   }
-};
+}
 
 // 打开创建模态框
 const openCreateModal = () => {
@@ -61,7 +61,7 @@ const openCreateModal = () => {
       }
     },
   })
-};
+}
 
 // 打开编辑模态框
 const openEditModal = (permission: PermissionType, resolve: (user: PermissionType) => void, reject: (reject: unknown) => void) => {
@@ -90,7 +90,7 @@ const openEditModal = (permission: PermissionType, resolve: (user: PermissionTyp
       }
     },
   })
-};
+}
 
 // 删除权限
 const deletePermissionById = async (id: string, resolve: (isSucceed: boolean) => void, reject: (reject: unknown) => void) => {
@@ -107,9 +107,9 @@ const deletePermissionById = async (id: string, resolve: (isSucceed: boolean) =>
     })
     reject(error)
   }
-};
+}
 
 onMounted(() => {
-  fetchPermissions();
-});
+  fetchPermissions()
+})
 </script>

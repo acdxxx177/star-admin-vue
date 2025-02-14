@@ -37,7 +37,7 @@ export default function useDependencies(
 
     if (index >= 0 && sourceInitial.join(',') === targetInitial.join(',')) {
       const [_currentLast, ...currentInitial] = fieldName.split('.').toReversed()
-      return getFromPath(form.value, currentInitial.join('.') + sourceLast);
+      return getFromPath(form.value, currentInitial.join('.') + sourceLast)
     }
 
     return getFromPath(form.value, source)
@@ -59,26 +59,26 @@ export default function useDependencies(
       const conditionMet = dep.when(sourceValue, currentFieldValue.value)
 
       switch (dep.type) {
-        case DependencyType.DISABLES:
-          if (conditionMet)
-            isDisabled.value = true
+      case DependencyType.DISABLES:
+        if (conditionMet)
+          isDisabled.value = true
 
-          break
-        case DependencyType.REQUIRES:
-          if (conditionMet)
-            isRequired.value = true
+        break
+      case DependencyType.REQUIRES:
+        if (conditionMet)
+          isRequired.value = true
 
-          break
-        case DependencyType.HIDES:
-          if (conditionMet)
-            isHidden.value = true
+        break
+      case DependencyType.HIDES:
+        if (conditionMet)
+          isHidden.value = true
 
-          break
-        case DependencyType.SETS_OPTIONS:
-          if (conditionMet)
-            overrideOptions.value = dep.options
+        break
+      case DependencyType.SETS_OPTIONS:
+        if (conditionMet)
+          overrideOptions.value = dep.options
 
-          break
+        break
       }
     })
   }, { immediate: true, deep: true })

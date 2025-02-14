@@ -1,6 +1,6 @@
-import { eventHub, Events } from '@/core/shared/events';
-import { type ToastType, type Callbacks } from '../global-events';
-import { cleanupCallbacks } from './';
+import { eventHub, Events } from '@/core/shared/events'
+import { type ToastType, type Callbacks } from '../global-events'
+import { cleanupCallbacks } from './'
 type MessageHandlerConfig = {
   event: Events;
   title: string;
@@ -25,10 +25,10 @@ export const createMessageHandler = ({
         title,
         description: getDescription(eventData),
         variant,
-      });
-    };
+      })
+    }
 
-    eventHub.on(event, handler);
-    cleanupCallbacks.push(() => eventHub.off(event, handler));
-  };
-};
+    eventHub.on(event, handler)
+    cleanupCallbacks.push(() => eventHub.off(event, handler))
+  }
+}

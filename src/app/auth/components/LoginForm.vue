@@ -35,7 +35,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useForm } from 'vee-validate'
-import { toTypedSchema } from '@vee-validate/zod';
+import { toTypedSchema } from '@vee-validate/zod'
 import { Button } from '@/core/shared/components/ui/button'
 import { Input } from '@/core/shared/components/ui/input'
 import { Label } from '@/core/shared/components/ui/label'

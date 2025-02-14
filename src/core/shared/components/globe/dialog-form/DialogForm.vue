@@ -31,13 +31,13 @@ import {
 import { Button } from '@/core/shared/components/ui/button'
 import { AutoForm } from '@/core/shared/components/ui/auto-form'
 import { Loader2 } from 'lucide-vue-next'
-import type { Dependency, Config } from '@/core/shared/components/ui/auto-form/interface';
-import type { ZodObjectOrWrapped } from '@/core/shared/components/ui/auto-form/utils';
+import type { Dependency, Config } from '@/core/shared/components/ui/auto-form/interface'
+import type { ZodObjectOrWrapped } from '@/core/shared/components/ui/auto-form/utils'
 import type { FormContext, GenericObject } from 'vee-validate'
-import type { z } from 'zod';
+import type { z } from 'zod'
 
 defineProps<{ title: string, description: string, filed?: Config<z.infer<K>>, dependencies?: Dependency<z.infer<K>>[], schema: K, form?: FormContext<GenericObject> }>()
-const open = defineModel<boolean>("open", { required: true })
+const open = defineModel<boolean>('open', { required: true })
 
 const emit = defineEmits<{
   (e: 'submit', value: z.TypeOf<K>, resolve: (isSucceed: boolean) => void, reject: (reject: unknown) => void): void

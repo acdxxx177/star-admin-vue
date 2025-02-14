@@ -5,4 +5,4 @@ declare interface TabPageType {
   name: string;
 }
 
-export type { TabPageType };
+export type { TabPageType }

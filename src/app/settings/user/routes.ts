@@ -1,5 +1,5 @@
-import type { RouteRecordRaw } from 'vue-router';
-import { Users } from 'lucide-vue-next';
+import type { RouteRecordRaw } from 'vue-router'
+import { Users } from 'lucide-vue-next'
 
 const routes: RouteRecordRaw = {
   path: 'users',
@@ -10,6 +10,6 @@ const routes: RouteRecordRaw = {
     order: 1,
     nav: true,
   },
-};
+}
 
-export default routes;
+export default routes
