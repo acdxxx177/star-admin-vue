@@ -66,3 +66,23 @@ export const deleteRole = async (id: string): Promise<RoleType> => {
   }
   return response.data
 }
+
+/**
+ * 分配权限给角色
+ * @param roleId 角色id
+ * @param permissionIds 权限id列表
+ * @returns 角色
+ */
+export const assignPermissionsToRole = async (
+  roleId: string,
+  permissionIds: string[],
+): Promise<RoleType> => {
+  const response = await getApi().post<RoleType>(apiPrefix + '/' + roleId + '/permissions', {
+    roleId,
+    permissionIds,
+  })
+  if (!response.data || !response.success) {
+    throw new Error(response.message || '分配权限失败')
+  }
+  return response.data
+}

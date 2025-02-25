@@ -8,7 +8,8 @@
       </Button>
     </div>
     <!-- 角色列表 -->
-    <role-table :data="roles" @edit="openEditModal" @delete="deleteRoleById"></role-table>
+    <role-table :data="roles" @edit="openEditModal" @delete="deleteRoleById" :permission-group="permissionGroup"
+      @assign-permissions-to-role="addPermissionToRole"></role-table>
   </div>
 </template>
 
@@ -20,6 +21,7 @@ import {
   createRole,
   updateRole,
   deleteRole,
+  assignPermissionsToRole
 } from '../api'
 import type { RoleType } from '../types'
 import RoleTable from '../components/RoleTable.vue'
@@ -28,13 +30,28 @@ import { createRoleSchema, updateRoleSchema } from '../schema'
 import type { CreateRoleDto, UpdateRoleDto } from '../schema'
 import { eventHub, Events } from '@/core/shared/events'
 import { useDialogForm } from '@/core/shared/components/globe/dialog-form'
+import { usePermissionForm } from '../components/permission-form'
+import type { PermissionGroupByResourceType } from '@/app/settings/permission/types'
+import { getPermissionsList } from '@/app/settings/permission/api'
+import { arrayGroupBy } from '@/core/utils/array'
 
 const roles = ref<RoleType[]>([])
+const permissionGroup = ref<PermissionGroupByResourceType[]>([])
 
 // 获取角色列表
 const fetchRoles = async () => {
   try {
     roles.value = await getRolesList()
+  } catch (error) {
+    console.error('获取角色列表失败:', error)
+  }
+}
+
+// 获取权限列表
+const fecthPermission = async () => {
+  try {
+    const permissions = await getPermissionsList()
+    permissionGroup.value = arrayGroupBy(permissions, 'resource')
   } catch (error) {
     console.error('获取角色列表失败:', error)
   }
@@ -109,7 +126,32 @@ const deleteRoleById = async (id: string, resolve: (isSucceed: boolean) => void,
   }
 }
 
+// 给角色添加权利
+const addPermissionToRole = async (role: RoleType, resolve: (role: RoleType) => void, reject: (reject: unknown) => void) => {
+  usePermissionForm({
+    title: role.name,
+    description: '编辑角色',
+    permissionsList: permissionGroup.value,
+    permission: role.permissions,
+    onSubmit: async (permissionId: string[]) => {
+      try {
+        const updatedRole = await assignPermissionsToRole(role.id, permissionId)
+        resolve(updatedRole)
+      } catch (error) {
+        eventHub.emit(Events.GLOBAL_ERROR, {
+          code: '500',
+          message: '给角色添加权利失败',
+          details: error,
+          timestamp: Date.now(),
+        })
+        reject(error)
+      }
+    }
+  })
+}
+
 onMounted(() => {
   fetchRoles()
+  fecthPermission()
 })
 </script>

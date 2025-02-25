@@ -6,9 +6,10 @@
       <vxe-column field="description" title="描述"></vxe-column>
       <vxe-column field="createdAt" title="创建时间" :formatter="formatDate"></vxe-column>
       <vxe-column field="updatedAt" title="更新时间" :formatter="formatDate"></vxe-column>
-      <vxe-column>
+      <vxe-column title="控制">
         <template #default="{ row }">
           <Button variant="link" @click="handleChange(row)">编辑</Button>
+          <Button variant="link" @click="handlePermission(row)">管理权限</Button>
           <DeletePopover :row="row" @delete="handleDelete" />
         </template>
       </vxe-column>
@@ -23,9 +24,11 @@ import { Button } from '@/core/shared/components/ui/button'
 import { DeletePopover } from '@/core/shared/components/globe/delete-popover'
 import { useFormatData } from '@/core/utils/format-data'
 import type { RoleType } from '../types'
+import type { PermissionGroupByResourceType } from '@/app/settings/permission/types'
 
 defineProps<{
   data: RoleType[];
+  permissionGroup: PermissionGroupByResourceType[]
 }>()
 
 const tableRef = useTemplateRef<VxeTableInstance<RoleType>>('table')
@@ -33,6 +36,7 @@ const tableRef = useTemplateRef<VxeTableInstance<RoleType>>('table')
 const emit = defineEmits<{
   (e: 'edit', row: RoleType, resolve: (user: RoleType) => void, reject: (reject: unknown) => void): void;
   (e: 'delete', id: string, resolve: (isSucceed: boolean) => void, reject: (reject: unknown) => void): void;
+  (e: 'assignPermissionsToRole', row: RoleType, resolve: (role: RoleType) => void, reject: (reject: unknown) => void): void;
 }>()
 
 /**
@@ -59,6 +63,20 @@ const handleChange = async (row: RoleType) => {
  */
 const handleDelete = async (row: RoleType, resolve: (isSucceed: boolean) => void, reject: (reject: unknown) => void) => {
   emit('delete', row.id, resolve, reject)
+}
+
+const handlePermission = async (row: RoleType) => {
+  const toRow = { ...row }
+  try {
+    const role = await new Promise<RoleType>((resolve, reject) => {
+      emit('assignPermissionsToRole', toRow, resolve, reject)
+    })
+    tableRef.value?.setRow(row, role)
+  } catch (e) {
+    if (e instanceof Error) {
+      console.error(e.message)
+    }
+  }
 }
 
 /**

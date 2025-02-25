@@ -411,6 +411,7 @@ GET /api/audit-log?page=1&pageSize=10&startDate=2023-01-01&endDate=2023-01-31&st
           "id": "角色ID",
           "name": "角色名称",
           "description": "角色描述",
+          "permissions": ["权限ID1", "权限ID2"],
           "createdAt": "创建时间",
           "updatedAt": "更新时间"
         }
@@ -441,6 +442,7 @@ GET /api/audit-log?page=1&pageSize=10&startDate=2023-01-01&endDate=2023-01-31&st
         "id": "角色ID",
         "name": "角色名称",
         "description": "角色描述",
+        "permissions": ["权限ID1", "权限ID2"],
         "createdAt": "创建时间",
         "updatedAt": "更新时间"
       }
@@ -471,6 +473,7 @@ GET /api/audit-log?page=1&pageSize=10&startDate=2023-01-01&endDate=2023-01-31&st
         "id": "角色ID",
         "name": "角色名称",
         "description": "角色描述",
+        "permissions": ["权限ID1", "权限ID2"],
         "createdAt": "创建时间",
         "updatedAt": "更新时间"
       }
@@ -502,6 +505,7 @@ GET /api/audit-log?page=1&pageSize=10&startDate=2023-01-01&endDate=2023-01-31&st
         "id": "角色ID",
         "name": "角色名称",
         "description": "角色描述",
+        "permissions": ["权限ID1", "权限ID2"],
         "createdAt": "创建时间",
         "updatedAt": "更新时间"
       }
@@ -589,6 +593,7 @@ GET /api/audit-log?page=1&pageSize=10&startDate=2023-01-01&endDate=2023-01-31&st
         "id": "角色ID",
         "name": "角色名称",
         "description": "角色描述",
+        "permissions": ["权限ID1", "权限ID2"],
         "updatedAt": "更新时间"
       }
     }
@@ -618,6 +623,7 @@ GET /api/audit-log?page=1&pageSize=10&startDate=2023-01-01&endDate=2023-01-31&st
         "id": "角色ID",
         "name": "角色名称",
         "description": "角色描述",
+        "permissions": ["权限ID1", "权限ID2"],
         "updatedAt": "更新时间"
       }
     }
