@@ -8,7 +8,7 @@
       </Button>
     </div>
     <!-- 角色列表 -->
-    <role-table :data="roles" @edit="openEditModal" @delete="deleteRoleById" :permission-group="permissionGroup"
+    <role-table :data="roles" @edit="openEditModal" @delete="deleteRoleById"
       @assign-permissions-to-role="addPermissionToRole"></role-table>
   </div>
 </template>

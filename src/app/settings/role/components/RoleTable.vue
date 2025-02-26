@@ -24,11 +24,9 @@ import { Button } from '@/core/shared/components/ui/button'
 import { DeletePopover } from '@/core/shared/components/globe/delete-popover'
 import { useFormatData } from '@/core/utils/format-data'
 import type { RoleType } from '../types'
-import type { PermissionGroupByResourceType } from '@/app/settings/permission/types'
 
 defineProps<{
   data: RoleType[];
-  permissionGroup: PermissionGroupByResourceType[]
 }>()
 
 const tableRef = useTemplateRef<VxeTableInstance<RoleType>>('table')

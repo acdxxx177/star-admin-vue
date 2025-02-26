@@ -15,7 +15,7 @@
 
 1. [VUE3](https://cn.vuejs.org/) - 前端框架
 2. [Vite](https://vitejs.cn/) - 前端打包工具
-3. [Shadcn Vue](https://www.shadcn-vue.com/) 前端组件库
+3. [Shadcn Vue](https://radix.shadcn-vue.com/) 前端组件库
 4. [Radix Vue](https://www.radix-vue.com/) 前端无头组件库
 5. [VUE USE](https://vueuse.org/) vue工具库
 6. [Pinia](https://pinia.vuejs.org/zh/) VUE状态管理库
