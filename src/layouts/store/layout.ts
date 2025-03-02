@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import type { TabPageType } from '../types'
+import type { ThemeName } from '@/core/shared/components/layout/themes/index'
 
 export const useLayoutStore = defineStore('layout', {
   state: () => ({
@@ -11,6 +12,12 @@ export const useLayoutStore = defineStore('layout', {
     isTransitioning: false,
     // 任务栏页面列表
     tabsPage: [] as TabPageType[],
+    // 是否暗黑模式
+    isDarkMode: false,
+    // 主题颜色
+    theme: 'zinc' as ThemeName,
+    // 边框圆角
+    radius: 0.5,
   }),
   getters: {
     // 当前侧边栏状态
@@ -19,6 +26,12 @@ export const useLayoutStore = defineStore('layout', {
     getMobileNavOpen: (state) => state.isMobileNavOpen,
     // 任务栏页面列表
     getTabsPage: (state) => state.tabsPage,
+    // 是否暗黑模式
+    getDarkMode: (state) => state.isDarkMode,
+    // 主题颜色
+    getTheme: (state) => state.theme,
+    // 边框圆角
+    getRadius: (state) => state.radius,
   },
   actions: {
     // 设置侧边栏状态
@@ -65,6 +78,18 @@ export const useLayoutStore = defineStore('layout', {
       if (index !== -1) {
         this.tabsPage.splice(index, 1)
       }
+    },
+
+    // 切换暗黑模式
+    toggleDarkMode() {
+      this.isDarkMode = !this.isDarkMode
+    },
+    // 设置主题颜色
+    setTheme(theme: ThemeName) {
+      this.theme = theme
+    },
+    setRadius(radius: number) {
+      this.radius = radius
     },
   },
 })

@@ -16,20 +16,35 @@ import {
   Menu,
   Home
 } from 'lucide-vue-next'
-import { ref, computed } from 'vue'
+import { computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useLayoutStore } from '../store/layout'
+import { useDark, useToggle } from '@vueuse/core'
+import { ThemePopover } from '@/core/shared/components/layout/themes/index'
 
 const router = useRouter()
 const route = useRoute()
 const layoutStore = useLayoutStore()
-const isDark = ref(false)
+const isDark = useDark()
 
 // 切换主题
-const toggleTheme = () => {
-  isDark.value = !isDark.value
+const toggleDarkMode = () => {
+  layoutStore.toggleDarkMode()
   // 这里添加切换主题的具体实现
+  useToggle(isDark)()
 }
+
+// 主题选择
+const theme = computed({
+  get: () => layoutStore.theme,
+  set: (value) => layoutStore.setTheme(value)
+})
+
+// 圆角选择
+const radius = computed({
+  get: () => layoutStore.radius,
+  set: (value) => layoutStore.setRadius(value)
+})
 
 // 生成面包屑
 const breadcrumbs = computed(() => {
@@ -81,10 +96,12 @@ const breadcrumbs = computed(() => {
         <Button variant="ghost" size="icon">
           <Bell class="h-5 w-5" />
         </Button>
+        <!-- 主题选择 -->
+        <ThemePopover v-model:theme="theme" v-model:radius="radius" />
 
-        <!-- 主题切换按钮 -->
-        <Button variant="ghost" size="icon" @click="toggleTheme">
-          <Sun v-if="isDark" class="h-5 w-5" />
+        <!-- 暗黑模式切换按钮 -->
+        <Button variant="ghost" size="icon" @click="toggleDarkMode">
+          <Sun v-if="layoutStore.isDarkMode" class="h-5 w-5" />
           <Moon v-else class="h-5 w-5" />
         </Button>
 

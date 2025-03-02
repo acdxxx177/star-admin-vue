@@ -1,8 +1,6 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @config '../../tailwind.config.js';
-
-
 
 /*
   The default border color has changed to `currentColor` in Tailwind CSS v4,
@@ -14,7 +12,6 @@
 */
 
 @layer base {
-
   *,
   ::after,
   ::before,
