@@ -24,7 +24,6 @@
 import {
   Button,
 } from '@/core/shared/components/ui/button'
-
 import {
   Pagination,
   PaginationEllipsis,
