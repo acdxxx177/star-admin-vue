@@ -1,50 +1,99 @@
 <template>
-  <div>
-    <vxe-table :data="data" ref="table">
-      <vxe-column type="seq" width="70"></vxe-column>
-      <vxe-column field="avatar" title="头像">
-        <template #default="{ row }">
-          <Avatar class="cursor-pointer">
-            <AvatarImage :src="row.avatar || ''" alt="用户头像" />
-            <AvatarFallback>{{ row.name.charAt(0) }}</AvatarFallback>
-          </Avatar>
-        </template>
-      </vxe-column>
-      <vxe-column field="name" title="名字"></vxe-column>
-      <vxe-column field="email" title="邮箱"></vxe-column>
-      <vxe-column field="phone" title="电话"></vxe-column>
-      <vxe-column field="department.name" title="部门"></vxe-column>
-      <vxe-column field="isActivated" title="是否激活">
-        <template #default="{ row }">
-          <Tag :type="row.isActivated ? 'success' : 'default'">{{ row.isActivated ? '已激活' : '未激活' }}</Tag>
-        </template>
-      </vxe-column>
-      <vxe-column field="isDisabled" title="是否禁用">
-        <template #default="{ row }">
-          <Switch :checked="row.isDisabled" @update:checked="changeDisabled(row)"></Switch>
-          <span>{{ row.isDisabled ? '已禁用' : '未禁用' }}</span>
-        </template>
-      </vxe-column>
-      <vxe-column field="createdAt" title="创建时间" :formatter="formatDate"></vxe-column>
-      <vxe-column field="updatedAt" title="更新时间" :formatter="formatDate"></vxe-column>
-    </vxe-table>
-    <table-pagination class="float-right mt-1.5" :total="total" v-model:current-page="currentPage" :page-size="pageSize"
-      @update:currentPage="(page) => emit('pageChange', page)"></table-pagination>
-  </div>
+  <Table class="border [&_td]:text-center [&_th]:text-center">
+    <TableHeader>
+      <TableRow>
+        <TableHead>序号</TableHead>
+        <TableHead>头像</TableHead>
+        <TableHead>名字</TableHead>
+        <TableHead>邮箱</TableHead>
+        <TableHead>电话</TableHead>
+        <TableHead>部门</TableHead>
+        <TableHead>是否激活</TableHead>
+        <TableHead>是否禁用</TableHead>
+        <TableHead>创建时间</TableHead>
+        <TableHead>更新时间</TableHead>
+        <TableHead>管理角色</TableHead>
+      </TableRow>
+    </TableHeader>
+    <TableBody>
+      <template v-if="data.length">
+        <TableRow v-for="(row, index) in data" :key="row.id">
+          <TableCell>
+            {{ index + 1 }}
+          </TableCell>
+          <TableCell>
+            <Avatar class="cursor-pointer">
+              <AvatarImage :src="row.avatar || ''" alt="用户头像" />
+              <AvatarFallback>{{ row.name.charAt(0) }}</AvatarFallback>
+            </Avatar>
+          </TableCell>
+          <TableCell>
+            {{ row.name }}
+          </TableCell>
+          <TableCell>
+            {{ row.email }}
+          </TableCell>
+          <TableCell>
+            {{ row.phone }}
+          </TableCell>
+          <TableCell>
+            {{ row.departmentId }}
+          </TableCell>
+          <TableCell>
+            <Tag :type="row.isActivated ? 'success' : 'default'">{{ row.isActivated ? '已激活' : '未激活' }}</Tag>
+          </TableCell>
+          <TableCell>
+            <Switch :checked="row.isDisabled" @update:checked="changeDisabled(row)"></Switch>
+            <span>{{ row.isDisabled ? '已禁用' : '未禁用' }}</span>
+          </TableCell>
+          <TableCell>
+            {{ formatDate(row.createdAt) }}
+          </TableCell>
+          <TableCell>
+            {{ row.updatedAt ? formatDate(row.updatedAt) : '--' }}
+          </TableCell>
+          <TableCell class="flex justify-center border-l-2">
+            <Button variant="link">编辑</Button>
+            <Button variant="link">管理角色</Button>
+            <DeletePopover :row="row" />
+          </TableCell>
+        </TableRow>
+      </template>
+
+      <TableRow v-else>
+        <TableCell class="h-24 text-center">
+          No results.
+        </TableCell>
+      </TableRow>
+    </TableBody>
+  </Table>
+  <TablePagination :total="total" :pageSize="pageSize" v-model:current-page="currentPage" class="pt-1.5" />
 </template>
 
 <script setup lang="ts">
 import type { User } from '../types'
-import { VxeTable, VxeColumn } from 'vxe-table'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/core/shared/components/ui/table'
 import { Avatar, AvatarFallback, AvatarImage } from '@/core/shared/components/ui/avatar'
 import { Tag } from '@/core/shared/components/ui/tag'
 import { Switch } from '@/core/shared/components/ui/switch'
-import { TablePagination } from '@/core/shared/components/globe/table-pagination'
 import { useFormatData } from '@/core/utils/format-data'
+import { TablePagination } from '@/core/shared/components/globe/table-pagination'
 
 defineProps<{
   data: User[]
 }>()
+
+/**
+ * 日期格式化
+ */
+const formatDate = useFormatData()
 
 const currentPage = defineModel('currentPage', { type: Number, default: 1 })
 const pageSize = defineModel('pageSize', { type: Number, default: 10 })
@@ -67,10 +116,5 @@ const changeDisabled = async (row: User) => {
   })
   row.isDisabled = user.isDisabled
 }
-
-/**
- * 日期格式化
- */
-const formatDate = useFormatData<User>()
 
 </script>

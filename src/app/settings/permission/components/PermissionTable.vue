@@ -1,34 +1,80 @@
 <template>
-  <div>
-    <vxe-table :data="data" ref='table'>
-      <vxe-column type="seq" width="70"></vxe-column>
-      <vxe-column field="resource" title="资源名字"></vxe-column>
-      <vxe-column field="action" title="操作"></vxe-column>
-      <vxe-column field="description" title="描述"></vxe-column>
-      <vxe-column field="createdAt" title="创建时间" :formatter="formatDate"></vxe-column>
-      <vxe-column field="updatedAt" title="更新时间" :formatter="formatDate"></vxe-column>
-      <vxe-column>
-        <template #default="{ row }">
-          <Button variant="link" @Click="handleChange(row)">编辑</Button>
-          <DeletePopover :row="row" @delete="handleDelete" />
-        </template>
-      </vxe-column>
-    </vxe-table>
-  </div>
+  <Table class="border [&_td]:text-center [&_th]:text-center">
+    <TableHeader>
+      <TableRow>
+        <TableHead v-for="(value, index) in column" :key="index">
+          {{ value }}
+        </TableHead>
+      </TableRow>
+    </TableHeader>
+    <TableBody>
+      <template v-if="data.length">
+        <TableRow v-for="(row, index) in data" :key="row.id">
+          <TableCell>
+            {{ index + 1 }}
+          </TableCell>
+          <TableCell>
+            {{ row.resource }}
+          </TableCell>
+          <TableCell>
+            {{ row.action }}
+          </TableCell>
+          <TableCell>
+            {{ row.description }}
+          </TableCell>
+          <TableCell>
+            {{ formatDate(row.createdAt) }}
+          </TableCell>
+          <TableCell>
+            {{ row.updatedAt ? formatDate(row.updatedAt) : '--' }}
+          </TableCell>
+          <TableCell class="flex justify-center border-l">
+            <Button variant="link" @Click="handleChange(row)">编辑</Button>
+            <DeletePopover :row="row" @delete="handleDelete" />
+          </TableCell>
+        </TableRow>
+      </template>
+
+      <TableRow v-else>
+        <TableCell class="h-24 text-center">
+          No results.
+        </TableCell>
+      </TableRow>
+    </TableBody>
+
+  </Table>
 </template>
 <script setup lang="ts">
-import { useTemplateRef } from 'vue'
-import { type VxeTableInstance, VxeTable, VxeColumn } from 'vxe-table'
+import type { PermissionType } from '../types'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/core/shared/components/ui/table'
 import { Button } from '@/core/shared/components/ui/button'
 import { DeletePopover } from '@/core/shared/components/globe/delete-popover'
 import { useFormatData } from '@/core/utils/format-data'
-import type { PermissionType } from '../types'
 
 defineProps<{
   data: PermissionType[]
 }>()
 
-const tableRef = useTemplateRef<VxeTableInstance<PermissionType>>('table')
+// 列定义
+const column = Object.freeze([
+  '序号',
+  '资源名字',
+  '操作名',
+  '描述',
+  '创建时间',
+  '更新时间',
+  '管理权限'
+])
+
+//日期格式化
+const formatDate = useFormatData()
 
 const emit = defineEmits<{
   (e: 'edit', row: PermissionType, resolve: (user: PermissionType) => void, reject: (reject: unknown) => void): void
@@ -42,10 +88,9 @@ const emit = defineEmits<{
 const handleChange = async (row: PermissionType) => {
   const toRow = { ...row }
   try {
-    const permission = await new Promise<PermissionType>((resolve, reject) => {
+    await new Promise<PermissionType>((resolve, reject) => {
       emit('edit', toRow, resolve, reject)
     })
-    tableRef.value?.setRow(row, permission)
   } catch (e) {
     if (e instanceof Error) {
       console.error(e.message)
@@ -60,8 +105,4 @@ const handleChange = async (row: PermissionType) => {
 const handleDelete = async (row: PermissionType, resolve: (isSucceed: boolean) => void, reject: (reject: unknown) => void) => {
   emit('delete', row.id, resolve, reject)
 }
-/**
- * 日期格式化
- */
-const formatDate = useFormatData<PermissionType>()
 </script>
