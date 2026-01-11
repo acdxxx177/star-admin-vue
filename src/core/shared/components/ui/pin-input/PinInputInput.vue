@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { cn } from '@/core/shared/lib/utils'
-import { PinInputInput, type PinInputInputProps, useForwardProps } from 'radix-vue'
+import { PinInputInput, type PinInputInputProps, useForwardProps } from 'reka-ui'
 import { computed, type HTMLAttributes } from 'vue'
 
 const props = defineProps<PinInputInputProps & { class?: HTMLAttributes['class'] }>()
@@ -14,5 +14,6 @@ const forwardedProps = useForwardProps(delegatedProps)
 </script>
 
 <template>
-  <PinInputInput v-bind="forwardedProps" :class="cn('relative text-center focus:outline-none focus:ring-2 focus:ring-slate-950 focus:relative focus:z-10 flex h-10 w-10 items-center justify-center border-y border-r border-slate-200 text-sm transition-all first:rounded-l-md first:border-l last:rounded-r-md dark:focus:ring-slate-300 dark:border-slate-800', props.class)" />
+  <PinInputInput v-bind="forwardedProps"
+    :class="cn('relative text-center focus:outline-none focus:ring-2 focus:ring-slate-950 focus:relative focus:z-10 flex h-10 w-10 items-center justify-center border-y border-r border-slate-200 text-sm transition-all first:rounded-l-md first:border-l last:rounded-r-md dark:focus:ring-slate-300 dark:border-slate-800', props.class)" />
 </template>

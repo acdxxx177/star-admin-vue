@@ -25,7 +25,7 @@
 import { ref } from 'vue'
 import { Button } from '@/core/shared/components/ui/button'
 import { Popover, PopoverTrigger, PopoverContent } from '@/core/shared/components/ui/popover'
-import { PopoverClose, PopoverArrow } from 'radix-vue'
+import { PopoverClose, PopoverArrow } from 'reka-ui'
 import { Loader2 } from 'lucide-vue-next'
 
 const open = ref(false)

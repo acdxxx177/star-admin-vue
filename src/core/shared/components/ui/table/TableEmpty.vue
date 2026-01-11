@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
 import { cn } from '@/core/shared/lib/utils'
-import { computed } from 'vue'
+import { computed, type HTMLAttributes } from 'vue'
 import TableCell from './TableCell.vue'
 import TableRow from './TableRow.vue'
 

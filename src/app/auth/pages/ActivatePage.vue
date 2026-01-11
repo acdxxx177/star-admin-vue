@@ -9,7 +9,7 @@
     <div class="space-y-10 flex flex-col items-center">
       <PinInput id="activate-code" type="number" placeholder="○" otp v-model="pinValues" @complete="handleSubmit">
         <PinInputGroup>
-          <PinInputInput v-for="(id, index) in 5" :key="id" :index="index" />
+          <PinInputSlot v-for="(id, index) in 5" :key="id" :index="index" />
         </PinInputGroup>
       </PinInput>
     </div>
@@ -25,7 +25,7 @@ import { ref } from 'vue'
 import {
   PinInput,
   PinInputGroup,
-  PinInputInput,
+  PinInputSlot,
 } from '@/core/shared/components/ui/pin-input'
 import { useAuthStore } from '../store/auth'
 import type { ActivateCredentials } from '../domain/types'

@@ -4,7 +4,7 @@ import {
 } from '@/core/shared/components/ui/button'
 import { cn } from '@/core/shared/lib/utils'
 import { ChevronLeft } from 'lucide-vue-next'
-import { PaginationPrev, type PaginationPrevProps } from 'radix-vue'
+import { PaginationPrev, type PaginationPrevProps } from 'reka-ui'
 import { computed, type HTMLAttributes } from 'vue'
 
 const props = withDefaults(defineProps<PaginationPrevProps & { class?: HTMLAttributes['class'] }>(), {

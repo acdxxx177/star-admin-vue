@@ -1,8 +1,8 @@
 <script lang="ts" setup>
-import type { LabelProps } from 'radix-vue'
+import type { LabelProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
-import { Label } from '@/core/shared/components/ui/label'
 import { cn } from '@/core/shared/lib/utils'
+import { Label } from '@/core/shared/components/ui/label'
 import { useFormField } from './useFormField'
 
 const props = defineProps<LabelProps & { class?: HTMLAttributes['class'] }>()
@@ -12,8 +12,10 @@ const { error, formItemId } = useFormField()
 
 <template>
   <Label
+    data-slot="form-label"
+    :data-error="!!error"
     :class="cn(
-      error && 'text-red-500 dark:text-red-900',
+      'data-[error=true]:text-destructive-foreground',
       props.class,
     )"
     :for="formItemId"
